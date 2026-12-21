@@ -142,6 +142,21 @@ body #nav{background:#0b1f3a}
 body details.card{border-left:6px solid #14b8a6}
 .login #hero{min-height:200px;border-radius:26px;box-shadow:0 14px 30px #0b1f3a40}
 .login #hero::before{content:"🏋️";font-size:3rem;margin-right:14px}
+
+body{padding-bottom:88px}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:#0b1f3a;padding:8px;border-radius:24px;box-shadow:0 12px 30px #0b1f3a66;z-index:3;max-width:620px;margin:auto}
+#bar:empty{display:none}
+#bar button{flex:1;background:none;border:0;color:#94a3b8;font-size:.75rem;padding:6px}
+#bar i{display:block;font-style:normal;font-size:1.3rem}
+#bar .on{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff}
+#top{background:radial-gradient(circle at 90% 0,#2dd4bf,transparent 55%),linear-gradient(135deg,#0b1f3a,#134e4a);color:#fff;border-radius:26px;padding:20px;box-shadow:0 14px 30px #0b1f3a55}
+#top h2{margin:2px 0 14px;font-size:1.7rem}
+#top div{display:flex;gap:10px}
+#top p{flex:1;margin:0;background:#ffffff1f;border-radius:16px;padding:10px}
+#top b{display:block;font-size:1.5rem}
+.plan{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.plan span{flex:1}.plan small{display:block}
+#pn,#pdays,#pp,button[data-pa]{width:100%;margin-top:8px}
 </style>
 </head>
 <body>
@@ -265,6 +280,35 @@ if(a=='sell'&&+r.qty>0){r.qty--;income(r.name,r.amt)}
 save()};
 let ti=0,tn=0;setInterval(()=>{const p=[T('Manage members with ease','Members sambhalna aasaan','सदस्य संभालना आसान'),T('Never miss a renewal','Koi renewal miss nahi','कोई रिन्यूअल न छूटे'),T('Track fees and attendance','Fees aur attendance ek jagah','फ़ीस और हाज़िरी एक जगह')];const s=p[ti%3];$('typed').textContent=s.slice(0,Math.min(++tn,s.length));if(tn>s.length+18){tn=0;ti++}},80);
 draw();
+</script>
+<script>
+(function(){
+const base=draw,DEF=Object.entries(PLAN).map(([n,v])=>[n,...v]);
+const planList=F.Members.find(f=>f[0]=='plan')[2];
+const current=()=>D.plans&&D.plans.length?D.plans:DEF;
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+const keep=()=>{try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(e){}};
+draw=function(){
+Object.keys(PLAN).forEach(k=>delete PLAN[k]);current().forEach(([n,d,p])=>PLAN[n]=[d,p]);
+planList.length=0;planList.push(...Object.keys(PLAN));
+base();
+bar.innerHTML='';if(!role)return;
+const items=[['Home','🏠'],['Members','👥'],role=='Owner'?['Paisa','💰']:['Enquiry','📞']];
+bar.innerHTML=items.map(([t,i])=>`<button data-t="${t}" class="${t==tab?'on':''}"><i>${i}</i>${L(t)}</button>`).join('')+'<button data-menu="1"><i>☰</i>'+T('More','Aur','और')+'</button>';
+if(tab!='Home')return;
+const month=D.pay.filter(x=>x.d.slice(0,7)==day().slice(0,7)).reduce((s,x)=>s+x.amt,0);
+$('view').insertAdjacentHTML('afterbegin',`<div id="top"><small>${T('Welcome','Namaste','नमस्ते')} 👋</small><h2 class="u">${esc(D.brand||'FitDesk')}</h2><div><p><b>${D.m.length}</b>${T('Members','Members','सदस्य')}</p>${role=='Owner'?`<p><b>${rs(month)}</b>${T('This month','Is mahine','इस महीने')}</p>`:''}</div></div>`);
+if(role=='Owner')$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Membership plans','Membership plans','मेंबरशिप प्लान')}</b>${current().map(([n,d,p],i)=>`<div class="plan"><span class="u">${esc(n)}<small>${d} ${T('days','din','दिन')}</small></span><b>${rs(p)}</b><button data-pd="${i}">✕</button></div>`).join('')}<input id="pn" placeholder="${T('Plan name','Plan ka naam','प्लान का नाम')}"><input id="pdays" type="number" min="1" placeholder="${T('Days','Din','दिन')}"><input id="pp" type="number" min="1" placeholder="₹"><button data-pa="1">${T('Add plan','Plan jodo','प्लान जोड़ें')}</button></div>`);
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.pa){const n=$('pn').value.replace(/[<>&"']/g,'').trim(),d=+$('pdays').value,p=+$('pp').value;
+if(!n||!(d>0)||!(p>0)||PLAN[n]){b.textContent=T('Check name, days and price','Naam, din aur price check karo','नाम, दिन और कीमत जाँचें');return}
+D.plans=[...current(),[n,d,p]];keep();draw()}
+if(b.dataset.pd){const list=[...current()],n=list[+b.dataset.pd][0];
+if(list.length<2||D.m.some(m=>m.plan==n)){b.textContent=T('In use','Use mein hai','उपयोग में');return}
+list.splice(+b.dataset.pd,1);D.plans=list;keep();draw()}});
+draw();
+})();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
