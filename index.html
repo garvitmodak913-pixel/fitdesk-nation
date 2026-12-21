@@ -108,6 +108,40 @@ body h1{background:linear-gradient(120deg,#0b1f3a,#0f766e);display:flex;align-it
 @media(prefers-reduced-motion:reduce){.login #hero{animation:none}}
 .login #anim,#anim{display:none}
 #ft{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:.9rem}
+
+body{background:linear-gradient(180deg,#e0f2f1,#eef2ff 40%,#f8fafc);background-attachment:fixed}
+body h1{font-size:1.5rem;padding:26px 20px;border-radius:0 0 28px 28px;background:linear-gradient(130deg,#0b1f3a,#155e75,#0d9488);box-shadow:0 10px 25px #0b1f3a40}
+body .card,body form,body:not(.login) .card,body:not(.login) form{border:0;border-radius:20px;box-shadow:0 8px 24px #0b1f3a14}
+body .tiles{gap:12px}
+body .tiles .card{color:#fff;border:0;min-height:130px}
+body .tiles .card::before{font-size:1.8rem;float:right}
+body .tiles .card:nth-child(1){background:linear-gradient(135deg,#047857,#10b981)}
+body .tiles .card:nth-child(1)::before{content:"✅"}
+body .tiles .card:nth-child(2){background:linear-gradient(135deg,#be123c,#f43f5e)}
+body .tiles .card:nth-child(2)::before{content:"🚫"}
+body .tiles .card:nth-child(3){background:linear-gradient(135deg,#b45309,#f59e0b)}
+body .tiles .card:nth-child(3)::before{content:"⏰"}
+body .tiles .card:nth-child(4){background:linear-gradient(135deg,#6d28d9,#8b5cf6)}
+body .tiles .card:nth-child(4)::before{content:"💰"}
+body .tiles .card:nth-child(5){background:linear-gradient(135deg,#1e3a8a,#3b82f6);grid-column:1/-1}
+body .tiles .card:nth-child(5)::before{content:"😴"}
+body .tiles strong{color:#fff;font-size:2.4rem}
+button,.row a{border-radius:14px;transition:transform .1s}
+button:active,.row a:active{transform:scale(.96)}
+body nav button[aria-current],body form button,button[data-login]{background:linear-gradient(135deg,#0f766e,#14b8a6);border:0;color:#fff}
+input,select{border-radius:14px}
+body #nav{background:#0b1f3a}
+#nav button{background:transparent;border:0;color:#fff}
+#nav button::before{margin-right:10px}
+#nav [data-t=Home]::before{content:"🏠"}
+#nav [data-t=Members]::before{content:"👥"}
+#nav [data-t=Paisa]::before{content:"💰"}
+#nav [data-t=Team]::before{content:"🧑‍🏫"}
+#nav [data-t=Enquiry]::before{content:"📞"}
+#nav [data-t=Stock]::before{content:"📦"}
+body details.card{border-left:6px solid #14b8a6}
+.login #hero{min-height:200px;border-radius:26px;box-shadow:0 14px 30px #0b1f3a40}
+.login #hero::before{content:"🏋️";font-size:3rem;margin-right:14px}
 </style>
 </head>
 <body>
