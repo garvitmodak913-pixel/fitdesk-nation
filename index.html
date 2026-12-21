@@ -157,7 +157,31 @@ body{padding-bottom:88px}
 .plan{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .plan span{flex:1}.plan small{display:block}
 #pn,#pdays,#pp,button[data-pa]{width:100%;margin-top:8px}
-</style>
+
+html,body{background:#0a0f14!important}
+body{--bg:#0a0f14;--card:#121a24;--ink:#e8f0f5;--line:#1f2b38;--acc:#22c55e;--warn:#fbbf24;color-scheme:dark;color:var(--ink)}
+body h1{background:linear-gradient(120deg,#0a0f14,#0f2a1c 70%,#14532d)!important;border-bottom:2px solid #22c55e;border-radius:0 0 22px 22px;box-shadow:none;font-weight:800;letter-spacing:.5px}
+body .card,body form,body:not(.login) .card,body:not(.login) form{background:#121a24!important;border:1px solid #1f2b38!important;box-shadow:none!important;border-radius:16px}
+input,select{background:#0a0f14!important;color:#e8f0f5;border:1px solid #1f2b38}
+button,.row a{background:#182331;color:#e8f0f5;border:1px solid #243346}
+body nav button[aria-current],body form button,button[data-login],button[data-pa]{background:#22c55e!important;color:#04130a!important;border:0!important;font-weight:700}
+body .tiles .card:nth-child(n){background:#121a24!important;color:#e8f0f5;min-height:110px;border-left:3px solid #22c55e!important}
+body .tiles .card:nth-child(n)::before{background:#0f2a1c;border-radius:12px;padding:6px 8px;font-size:1.3rem}
+body .tiles strong{color:#4ade80}
+body #nav{background:#0d141c}
+#bar{background:#121a24;border:1px solid #1f2b38}
+#bar .on{background:#22c55e;color:#04130a}
+#top{background:radial-gradient(circle at 90% 0,#22c55e55,transparent 55%),#0f1c14;border:1px solid #1f3a28;box-shadow:none}
+#top p{background:#0a0f14;border:1px solid #1f2b38}
+#top b{color:#4ade80}
+body details.card{border-left:4px solid #22c55e!important}
+.chart{width:100%;height:auto;margin-top:8px}
+em{font-style:normal;font-size:.75rem;padding:3px 10px;border-radius:99px}
+em.ok{background:#14532d;color:#86efac}em.no{background:#4c1d1d;color:#fca5a5}
+#ft{color:#8aa0b2}
+.login #hero{background:linear-gradient(120deg,#0a0f14,#14532d,#0a0f14);background-size:300% 100%}
+#typed::after{color:#4ade80}
+.pon,.poff{padding:6px 10px;font-size:.75rem}.pon{background:#14532d!important;color:#86efac!important}.poff{color:#94a3b8!important}</style>
 </head>
 <body>
 <svg id="anim" viewBox="0 0 200 220" aria-hidden="true"><g fill="none" stroke="#ff7a1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M75 205 82 165 100 140 118 165 125 205M100 140V95"/><circle cx="100" cy="72" r="13"/><g class="lift"><path d="M20 55H180M32 35V75M45 40V70M168 35V75M155 40V70"/></g><path class="a1" d="M100 98 70 95 68 55M100 98 130 95 132 55"/></g></svg>
@@ -307,6 +331,47 @@ D.plans=[...current(),[n,d,p]];keep();draw()}
 if(b.dataset.pd){const list=[...current()],n=list[+b.dataset.pd][0];
 if(list.length<2||D.m.some(m=>m.plan==n)){b.textContent=T('In use','Use mein hai','उपयोग में');return}
 list.splice(+b.dataset.pd,1);D.plans=list;keep();draw()}});
+draw();
+})();
+</script>
+<script>
+(function(){
+const base=draw;
+draw=function(){
+base();
+if(!role||tab!='Home')return;
+const mo=[],now=new Date();
+for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,15);mo.push(d.toLocaleDateString('en-CA').slice(0,7))}
+const v=mo.map(k=>D.pay.filter(p=>p.d.slice(0,7)==k).reduce((s,p)=>s+p.amt,0)),mx=Math.max(...v,1);
+const pts=v.map((y,i)=>[10+i*56,90-y/mx*70]);
+const line=pts.map(p=>p.join(',')).join(' '),area='10,100 '+line+' 290,100';
+const chart=role=='Owner'?`<div class="card"><b>${T('Revenue overview','Kamai ka overview','आमदनी का अवलोकन')}</b><svg viewBox="0 0 300 120" class="chart"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22c55e" stop-opacity=".5"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></linearGradient></defs><polygon points="${area}" fill="url(#gg)"/><polyline points="${line}" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#4ade80"/>`).join('')}${mo.map((k,i)=>`<text x="${10+i*56}" y="116" fill="#7c8b99" font-size="9" text-anchor="middle">${k.slice(5)}</text>`).join('')}</svg></div>`:'';
+const rec=`<div class="card"><b>${T('Recent members','Naye members','हाल के सदस्य')}</b>${D.m.slice(0,4).map(m=>`<div class="plan"><span class="u">${esc(m.name)}<small>${esc(m.plan)}</small></span><em class="${m.end>=day()?'ok':'no'}">${m.end>=day()?T('Active','Active','सक्रिय'):T('Expired','Expired','समाप्त')}</em></div>`).join('')||'<small>-</small>'}</div>`;
+const t=document.querySelector('.tiles');if(t)t.insertAdjacentHTML('afterend',chart+rec);
+};
+draw();
+})();
+</script>
+<script>
+(function(){
+const base=draw;
+const names=()=>Object.keys(PLAN);
+const shown=()=>{const on=(D.plansOn||['Yearly']).filter(n=>PLAN[n]);return on.length?on:names()};
+const keep=()=>{try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(e){}};
+draw=function(){
+base();
+const sel=document.querySelector('select[name=plan]');
+if(sel)sel.innerHTML=shown().map(o=>`<option value="${esc(o)}">${esc(L(o))}</option>`).join('');
+const on=shown();
+document.querySelectorAll('button[data-pd]').forEach(b=>{const n=names()[+b.dataset.pd],v=document.createElement('button');
+v.dataset.pv=b.dataset.pd;v.textContent=on.includes(n)?'ON':'OFF';v.className=on.includes(n)?'pon':'poff';b.before(v)});
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.pv){const n=names()[+b.dataset.pv],on=shown(),i=on.indexOf(n);
+if(i>=0){if(on.length<2){b.textContent=T('Keep 1 ON','Ek ON rakho','एक चालू रखें');return}on.splice(i,1)}else on.push(n);
+D.plansOn=on;keep();draw()}
+if(b.dataset.pa&&D.plans&&D.plans.length){const n=D.plans[D.plans.length-1][0];
+if(!(D.plansOn||[]).includes(n)&&PLAN[n]&&!shown().includes(n)){D.plansOn=[...shown(),n];keep();draw()}}});
 draw();
 })();
 </script>
