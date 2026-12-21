@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<meta name="theme-color" content="#0b1f3a">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FitDesk</title>
+<meta name="claude:search" content="Demo gym management app with members, fees, expiry alerts, WhatsApp reminders, attendance, expenses, staff, enquiries and stock.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400;600;700&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f6f8;--card:#fff;--ink:#16242c;--line:#d5dee3;--acc:#1f5fd0;--warn:#b4421a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a20;--card:#19262e;--ink:#e8eff2;--line:#2e404a;--acc:#7aa7ff;--warn:#ff9b73}}
+:root[data-theme=dark]{--bg:#101a20;--card:#19262e;--ink:#e8eff2;--line:#2e404a;--acc:#7aa7ff;--warn:#ff9b73}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:14px}
+h1{font-size:1.5rem;margin:6px 0}
+nav,form,.row{display:flex;gap:6px;flex-wrap:wrap}
+button,input,select,.row a{font:inherit;padding:8px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+nav button[aria-current],form button{background:var(--acc);color:var(--bg);font-weight:700}
+form{margin:12px 0}form>*{flex:1;min-width:130px}
+label{font-size:.8rem}label input,label select{width:100%}
+.card{background:var(--card);border-radius:8px;padding:12px;margin:8px 0}
+.warn{color:var(--warn);font-weight:700}
+#q{width:100%;margin-top:8px}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg transform='rotate(-30 75 75)' fill='%23f26b1d' opacity='.16'%3E%3Crect x='45' y='71' width='60' height='8'/%3E%3Crect x='35' y='55' width='12' height='40' rx='4'/%3E%3Crect x='103' y='55' width='12' height='40' rx='4'/%3E%3Crect x='25' y='63' width='10' height='24' rx='3'/%3E%3Crect x='115' y='63' width='10' height='24' rx='3'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(160deg,#f26b1d22,#1f5fd033);background-attachment:fixed;min-height:100vh}
+h1{color:#fff;padding:38px 18px;border-radius:18px;background:linear-gradient(120deg,#111b2e 45%,#c2410c)}
+#foot{background:var(--card);padding:4px 8px;border-radius:6px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px}
+.card .row{margin-top:8px}
+#nav button{flex:1}
+#area{justify-content:flex-end}
+button{cursor:pointer}
+img{width:48px;height:48px;border-radius:50%;object-fit:cover;float:right}
+#nav{margin-top:6px}
+#box{position:fixed;inset:0;background:#000a;display:none;place-content:center;justify-items:center;gap:12px;z-index:5}
+#code{background:#fff;padding:14px;color:#000;text-align:center}#code img{float:none;width:200px;height:200px;border-radius:0}
+html{background:#0d1017}
+body{--bg:#0d1017;--card:#181d28;--ink:#f4f6fb;--line:#2b3242;--acc:#ff7a1a;--warn:#ffb020;color:var(--ink);font-family:Barlow,system-ui,sans-serif;font-size:16px;color-scheme:dark;background-color:var(--bg)}
+h1{font:italic 800 2.6rem/1 'Barlow Condensed',Impact,sans-serif;padding:44px 20px;border:1px solid var(--line);border-bottom:5px solid var(--acc);background:linear-gradient(115deg,#181d28 55%,#ff7a1a)}
+button,input,select,.row a{border-radius:12px;padding:11px 14px;font-weight:600}
+input,select{background:#10141d}
+#nav{flex-wrap:nowrap;overflow-x:auto;background:var(--card);padding:6px;border-radius:16px;margin:12px 0}
+#nav button{border-color:transparent;white-space:nowrap}
+nav button[aria-current],form button{border-color:var(--acc);color:#14100c}
+form{background:var(--card);padding:14px;border-radius:16px}
+.card{border-left:4px solid var(--acc);box-shadow:0 8px 20px #0006}
+.card>b{font-size:1.15rem}
+#anim{display:block;position:fixed;left:50%;bottom:2%;width:min(92vw,460px);transform:translateX(-50%);opacity:.22;pointer-events:none;z-index:0}
+main{position:relative;z-index:1}
+#box{z-index:5}
+.login #anim{opacity:.55}
+.card,form{position:relative}
+body:not(.login) .card,body:not(.login) form{background:#181d28cc}
+.lift{animation:lift 2.4s ease-in-out infinite}
+.a1{transform-origin:100px 98px;animation:arm 2.4s ease-in-out infinite}
+@keyframes lift{0%,100%{transform:translateY(38px)}50%{transform:translateY(-12px)}}
+@keyframes arm{0%,100%{transform:scaleY(.12)}50%{transform:scaleY(1.28)}}
+@media(prefers-reduced-motion:reduce){.lift,.a1{animation:none}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.tiles .card{margin:0}
+.tiles strong{display:block;font-size:2.2rem;line-height:1.1;color:var(--acc)}
+h1{font-size:2rem;padding:20px 18px;margin:4px 0 10px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+form>*{min-width:0}
+form button{grid-column:1/-1}
+form input,form select{margin-top:4px}
+.card .row:not(:empty){display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);padding-top:10px}
+.row>*{text-align:center;font-size:.85rem;min-width:0}
+.row input{width:100%}
+#area{justify-content:space-between}
+#nav{position:fixed;left:0;top:0;bottom:0;width:230px;flex-direction:column;margin:0;border-radius:0;padding:60px 12px;overflow:auto;z-index:4;box-shadow:4px 0 30px #000b;transform:translateX(-110%);transition:transform .2s}
+.menu #nav{transform:none}
+#nav:empty{display:none}
+#nav button{flex:none;text-align:left}
+.tiles,form{grid-template-columns:1fr}
+#view{display:flex;flex-direction:column}
+#view form{order:9}
+summary{cursor:pointer;min-height:48px}
+body{background-image:radial-gradient(90% 40% at 50% 0,#ff7a1a1f,transparent);--bg:#0f1218;--card:#171b24;--line:#272e3b;--acc:#f9822b;line-height:1.55}
+h1{font:700 1.45rem/1.2 Barlow,system-ui,sans-serif;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:14px 2px;text-align:left}
+.card{border:1px solid var(--line);box-shadow:none;border-radius:12px}
+.tiles .card{border-top:3px solid var(--acc)}
+button,input,select,.row a{border-radius:8px}
+#anim{opacity:.08}.login #anim{opacity:.35}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+html{background:#f4f6f9}
+body{--bg:#f4f6f9;--card:#fff;--ink:#111827;--line:#e3e7ee;--acc:#1d4ed8;--warn:#b45309;color-scheme:light;background:#f4f6f9;font-family:Inter,Barlow,system-ui,sans-serif;font-size:15px}
+main{padding-top:0}
+h1{background:#0f1b33;color:#fff;border:0;margin:0 -14px 14px;padding:20px 18px;font-size:1.25rem}
+body .card,body:not(.login) .card,body form,body:not(.login) form{background:#fff;border:1px solid var(--line);box-shadow:0 1px 3px #0f1b3314}
+body .tiles .card{border-top:1px solid var(--line)}
+.tiles{grid-template-columns:1fr 1fr}
+.tiles strong{color:var(--ink);font:700 1.8rem/1.2 system-ui,sans-serif}
+input,select{background:#fff}
+body nav button[aria-current],body form button{background:var(--acc);border-color:var(--acc);color:#fff}
+#anim{display:none}.login #anim{display:block;opacity:.1}
+body{--acc:#0f766e}
+body h1{background:linear-gradient(120deg,#0b1f3a,#0f766e);display:flex;align-items:center;gap:10px}
+#logo{float:none;width:44px;height:44px;border-radius:8px;object-fit:contain;background:#fff}
+#logo[hidden]{display:none}
+#hero{display:none}
+.login #hero{display:flex;align-items:center;min-height:170px;padding:22px;margin-bottom:12px;border-radius:16px;color:#fff;font:700 1.7rem/1.3 system-ui,sans-serif;background:linear-gradient(120deg,#0b1f3a,#134e4a,#0b1f3a);background-size:300% 100%;animation:flow 8s ease infinite}
+#typed::after{content:'|';color:#5eead4}
+@keyframes flow{50%{background-position:100% 0}}
+@media(prefers-reduced-motion:reduce){.login #hero{animation:none}}
+.login #anim,#anim{display:none}
+#ft{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;font-size:.9rem}
+</style>
+</head>
+<body>
+<svg id="anim" viewBox="0 0 200 220" aria-hidden="true"><g fill="none" stroke="#ff7a1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M75 205 82 165 100 140 118 165 125 205M100 140V95"/><circle cx="100" cy="72" r="13"/><g class="lift"><path d="M20 55H180M32 35V75M45 40V70M168 35V75M155 40V70"/></g><path class="a1" d="M100 98 70 95 68 55M100 98 130 95 132 55"/></g></svg>
+<main>
+<h1><img id="logo" alt="" hidden><span id="gname" class="u">FitDesk</span></h1>
+<div id="hero"><span id="typed" class="u"></span></div>
+<nav id="area"></nav>
+<nav id="nav"></nav>
+<div id="box"><div id="code"></div><button data-close="1" id="close">Close</button></div>
+<div id="view"></div>
+<footer id="ft" class="u"></footer>
+<p><small id="foot"></small></p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const day=(n=0,from)=>{const d=from?new Date(from+'T12:00'):new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString('en-CA')};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rs=v=>'₹'+(+v||0).toLocaleString('en-IN');
+const PLAN={Monthly:[30,1200],'3 Mahine':[90,3200],Yearly:[365,11000]};
+let D={m:[{name:'Rahul',phone:'',plan:'Monthly',end:day(3),due:500,last:day(-12),dob:'',batch:'Morning',note:'',visits:4}],pay:[],exp:[],staff:[],enq:[],stock:[],ord:[]};
+try{const s=JSON.parse(localStorage.getItem('fitdesk'));if(s&&s.m)D=s}catch(e){}
+let tab='Home',q='',role='';
+const pins=()=>D.pins||{o:'1111',s:'2222'};
+let lang='en';try{lang=localStorage.getItem('fdlang')||'en'}catch(e){}
+const EN={'Paisa':'Money','Naam':'Name','Phone (10 digit)':'Phone (10 digits)','3 Mahine':'3 Months','Abhi kitna diya (₹)':'Paid now (₹)','Kharcha':'Expense','Kaam':'Role','Fees lo':'Collect fees','Aaya ✓':'Present ✓','1 becho':'Sell 1','Aaj aaye':'Came today','7 din mein expiry ya khatam':'Expired or expiring in 7 days','Fees baaki':'Fees pending','10+ din se gayab':'Absent 10+ days','Koi nahi':'None','ID se check-in':'Check-in by ID','Naam ya phone se search':'Search by name or phone','Aapki UPI ID':'Your UPI ID','Add karo':'Add','Jama karo':'Save payment','Pakka?':'Sure?','Pehle Paisa mein UPI ID daalo':'Add your UPI ID in Money first','ID nahi mili':'ID not found','Galat PIN':'Wrong PIN','QR load nahi hua':'QR did not load'};
+const L=s=>lang=='hi'?s:EN[s]||s,T=(en,hi,hn)=>lang=='hi'?hi:lang=='hn'&&hn||en;
+const langBtn=()=>`<select id="lang">${[['en','English'],['hn','हिंदी'],['hi','Hinglish']].map(([v,n])=>`<option value="${v}" ${v==lang?'selected':''}>${n}</option>`).join('')}</select>`;
+const HI={'Home':'होम','Members':'सदस्य','Money':'पैसा','Team':'टीम','Enquiry':'पूछताछ','Stock':'स्टॉक','Logout':'लॉगआउट','Login':'लॉगिन','Demo PIN: Owner 1111, Staff 2222':'डेमो PIN: मालिक 1111, स्टाफ 2222','Name':'नाम','Phone (10 digits)':'फ़ोन (10 अंक)','Phone':'फ़ोन','Plan':'प्लान','Paid now':'अभी दिया','Birthday':'जन्मदिन','Gender':'लिंग','Male':'पुरुष','Female':'महिला','Other':'अन्य','Address':'पता','Emergency phone':'आपातकालीन फ़ोन','Emergency':'आपातकालीन','Height':'लंबाई','Weight':'वज़न','Batch':'बैच','Morning':'सुबह','Evening':'शाम','Workout / diet note':'वर्कआउट / डाइट नोट','Photo':'फ़ोटो','optional':'वैकल्पिक','Add':'जोड़ें','Monthly':'मासिक','3 Months':'3 महीने','Yearly':'सालाना','Expense':'खर्च','Amount':'रकम','Trainer / staff':'ट्रेनर / स्टाफ','Role':'काम','Salary':'वेतन','Follow-up date':'फ़ॉलो-अप तारीख','Supplement':'सप्लीमेंट','Quantity':'मात्रा','Price':'कीमत','Came today':'आज आए','Expired or expiring in 7 days':'7 दिन में समाप्त या खत्म','Fees pending':'फ़ीस बाकी','Absent 10+ days':'10+ दिन से अनुपस्थित','None':'कोई नहीं','Check-in by ID':'ID से हाज़िरी','Check-in':'हाज़िरी','Present':'उपस्थित','Collect fees':'फ़ीस लें','Renew':'रिन्यू','Reminder':'याद दिलाएँ','Receipt':'रसीद','Wish':'बधाई','Message':'संदेश','Sell 1':'1 बेचें','Expiry':'समाप्ति','expiring soon':'जल्द खत्म','expired':'खत्म','Due':'बाकी','visits':'हाज़िरी','members':'सदस्य','renewal alert':'रिन्यूअल अलर्ट','Search by name or phone':'नाम या फ़ोन से खोजें','This month: income':'इस महीने: कमाई','expenses':'खर्च','Profit':'मुनाफ़ा','Total due':'कुल बाकी','Your UPI ID':'आपकी UPI ID','Save payment':'जमा करें','Sure?':'पक्का?','Close':'बंद करें','Demo: data is saved only in this browser.':'डेमो: डेटा सिर्फ़ इसी ब्राउज़र में सेव होता है।'};
+const RE=new RegExp('(?<![A-Za-z])('+Object.keys(HI).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^$()|[\]\\\/]/g,'\\$&')).join('|')+')(?![A-Za-z])','g');
+const tr=s=>s.replace(RE,k=>HI[k]);
+function hindi(){if(lang!='hn')return;const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode())if(!n.parentElement.closest('.u,script,style,#lang'))n.nodeValue=tr(n.nodeValue);document.querySelectorAll('[placeholder]').forEach(e=>e.placeholder=tr(e.placeholder))}
+new MutationObserver(hindi).observe(document.body,{childList:true,subtree:true});
+const open=new Set();
+const fold=(h,b,id)=>`<details class="card" data-id="${id}" ${open.has(id)?'open':''}><summary>${h.replace('<br>','</summary>')}<div class="row">${b}</div></details>`;
+document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset.id)open[d.open?'add':'delete'](+d.dataset.id)},true);
+document.onchange=async e=>{const t=e.target;
+if(t.id=='gn'){D.brand=t.value.trim();save()}
+if(t.id=='gl'&&t.files[0]){try{const im=await createImageBitmap(t.files[0]),c=document.createElement('canvas'),k=128/Math.max(im.width,im.height);c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.logo=c.toDataURL('image/png');save()}catch(x){}}
+if(t.id=='po'||t.id=='ps'){const p={...pins()},k=t.id[1],v=t.value.trim();t.value='';if(!/^\d{4,6}$/.test(v)||v==p[k=='o'?'s':'o']){t.placeholder=T('Use 4-6 digits, different from the other PIN','4-6 number, dono PIN alag rakho','4-6 अंक, दोनों PIN अलग रखें');return}p[k]=v;D.pins=p;try{localStorage.setItem('fitdesk',JSON.stringify(D));t.placeholder=T('PIN changed','PIN badal gaya','PIN बदल गया')}catch(x){}}
+if(['ca','cp','ct'].includes(t.id)){D.info={...D.info,[t.id]:t.value.trim()};save()}
+if(t.id=='lang'){lang=e.target.value;try{localStorage.setItem('fdlang',lang)}catch(x){}draw()}};
+function qr(text,label){const c=$('code');c.innerHTML='';try{new QRCode(c,{text,width:200,height:200})}catch(e){c.textContent=L('QR load nahi hua')}const p=document.createElement('p');p.textContent=label;c.append(p);$('box').style.display='grid'}
+function home(){const t=day(),names=a=>a.map(m=>esc(m.name)).join(', ')||L('Koi nahi');
+return '<div class="tiles">'+[['Aaj aaye',D.m.filter(m=>m.last==t)],[T('Absent today','Aaj absent','आज अनुपस्थित'),D.m.filter(m=>m.last!=t)],['7 din mein expiry ya khatam',D.m.filter(m=>m.end<=day(7))],['Fees baaki',D.m.filter(m=>m.due>0)],['10+ din se gayab',D.m.filter(m=>m.last<day(-10))]].map(([h,a])=>`<div class="card"><strong>${a.length}</strong><b>${L(h)}</b><br><small class="${a.length?'u':''}">${names(a)}</small></div>`).join('')+'</div>'+card(`<b>${L('ID se check-in')}</b>`,'<input id="mid" placeholder="Member ID">'+btn('code',0,'Check-in'))+(role=='Owner'?card(`<b>${T('Gym name and logo','Gym ka naam aur logo','जिम का नाम और लोगो')}</b>`,`<input id="gn" value="${esc(D.brand)}" placeholder="Gym name">${[['ca','Address'],['cp','Phone'],['ct','Timings']].map(([k,l])=>`<input id="${k}" placeholder="${l}" value="${esc((D.info||{})[k])}">`).join('')}<input id="gl" type="file" accept="image/*"><input id="po" inputmode="numeric" placeholder="${T('New Owner PIN','Naya Owner PIN','नया मालिक PIN')}"><input id="ps" inputmode="numeric" placeholder="${T('New Staff PIN','Naya Staff PIN','नया स्टाफ PIN')}">`):'')}
+const save=()=>{try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(e){}draw()};
+const F={
+Home:[],
+Members:[['name','Naam'],['phone','Phone (10 digit)','tel'],['plan','Plan',Object.keys(PLAN)],['paid','Abhi kitna diya (₹)','number'],['dob','Birthday','date'],['gender','Gender',['-','Male','Female','Other']],['address','Address'],['sos','Emergency phone','tel'],['height','Height (cm)','number'],['weight','Weight (kg)','number'],['batch','Batch',['Morning','Evening']],['note','Workout / diet note'],['photo','Photo','file']],
+Paisa:[['name','Kharcha'],['amt','Amount (₹)','number']],
+Team:[['name','Trainer / staff'],['role','Kaam'],['amt','Salary (₹)','number']],
+Enquiry:[['name','Naam'],['phone','Phone','tel'],['date','Follow-up date','date']],
+Stock:[['name','Supplement'],['qty','Quantity','number'],['amt','Price (₹)','number']]};
+const KEY={Paisa:'exp',Team:'staff',Enquiry:'enq',Stock:'stock'};
+const btn=(act,i,t)=>`<button data-a="${act}" data-i="${i}">${L(t)}</button>`;
+const wa=(p,t,l)=>`<a target="_blank" rel="noopener" href="https://wa.me/${p?'91'+esc(String(p).replace(/\D/g,'').slice(-10)):''}?text=${encodeURIComponent(t)}">${L(l)}</a>`;
+const card=(h,b)=>`<div class="card">${h}<div class="row">${b}</div></div>`;
+function member(m,i){
+const soon=m.end<=day(7),away=m.last<day(-10);
+return fold(`${m.photo?`<img src="${esc(m.photo)}" alt="">`:''}<b class="u">${esc(m.name)}</b> <small>ID ${m.id}</small> (${esc(L(m.plan))}, ${esc(m.batch)}) ${m.last==day()?T('✅ Present','✅ Present','✅ उपस्थित'):T('❌ Absent','❌ Absent','❌ अनुपस्थित')}<br>Expiry ${m.end}${soon?` <span class="warn">${m.end<day()?T('expired','khatam'):T('expiring soon','khatam hone wali')}</span>`:''}<br>${T('Due','Baaki')} ${rs(m.due)}, visits ${m.visits}${away?` <span class="warn">${T('absent 10+ days','10+ din se nahi aaya')}</span>`:''}${m.dob&&m.dob.slice(5)==day().slice(5)?T(' 🎂 birthday today',' 🎂 aaj birthday'):''}<br><small>${[['Gender',m.gender!='-'&&m.gender],['Address',m.address],['Emergency',m.sos],['Height cm',m.height],['Weight kg',m.weight]].filter(x=>x[1]).map(x=>x[0]+': '+esc(x[1])).join(', ')}</small><br><small class="u">${esc(m.note)}</small>`,
+btn('in',i,m.last==day()?'Aaya ✓':'Check-in')+btn('pay',i,'Fees lo')+btn('renew',i,'Renew')+wa(m.phone,T(`Hi ${m.name}, your gym membership is valid till ${m.end}. Fees due: ${rs(m.due)}.`,`Hi ${m.name}, aapki gym membership ${m.end} tak hai. Baaki fees ${rs(m.due)}.`,`नमस्ते ${m.name}, आपकी जिम मेंबरशिप ${m.end} तक है। बाकी फ़ीस ${rs(m.due)}।`),'Reminder')+wa(m.phone,`Receipt: ${m.name}, ${L(m.plan)}, expiry ${m.end}, ${T('due','baaki')} ${rs(m.due)}. ${T('Thank you!','Dhanyavaad!','धन्यवाद!')}`,'Receipt')+(m.dob?wa(m.phone,`Happy birthday ${m.name}!`,'Wish'):'')+btn('qr',i,'ID QR')+(m.due>0?btn('upi',i,'UPI QR'):'')+(role=='Owner'?btn('del',i,'✕'):''),m.id)}
+function list(){
+if(tab=='Home')return home();
+if(tab=='Members')return D.m.map((m,i)=>(m.name+m.phone).toLowerCase().includes(q)?member(m,i):'').join('');
+const k=KEY[tab];
+return D[k].map((r,i)=>card(`<b class="u">${esc(r.name)}</b> ${esc(r.role)} ${r.qty!==undefined?'× '+esc(r.qty):''} ${r.amt?rs(r.amt):''} ${esc(r.date)}`,
+(tab=='Stock'?btn('sell',i,'1 becho'):'')+(tab=='Enquiry'?wa(r.phone,T(`Hi ${r.name}, following up about joining our gym.`,`Hi ${r.name}, gym join karne ke baare mein baat karni thi.`,`नमस्ते ${r.name}, जिम जॉइन करने के बारे में बात करनी थी।`),'Message'):'')+btn('del',i,'✕'))).join('')}
+function draw(){
+document.body.classList.toggle('login',!role);
+$('gname').textContent=D.brand||'FitDesk';$('logo').hidden=!D.logo;if(D.logo)$('logo').src=D.logo;
+const n=D.info||{};$('ft').innerHTML=`<b>${esc(D.brand||'FitDesk')}</b>${[[T('Address','Address','पता'),n.ca],[T('Phone','Phone','फ़ोन'),n.cp],[T('Timings','Timing','समय'),n.ct]].filter(x=>x[1]).map(x=>`<p>${x[0]}: ${esc(x[1])}</p>`).join('')}<p><b>${T('Features','Features','सुविधाएँ')}</b><br>${T('Members, fees, attendance, renewals, staff, enquiries and stock.','Members, fees, attendance, renewal, staff, enquiry aur stock.','सदस्य, फ़ीस, हाज़िरी, रिन्यूअल, स्टाफ, पूछताछ और स्टॉक।')}</p><p><b>${T('Privacy','Privacy','गोपनीयता')}</b><br>${T('Member details are saved on this device only.','Member ki details sirf isi device pe save hoti hain.','सदस्यों की जानकारी सिर्फ़ इसी डिवाइस पर सेव होती है।')}</p><small>© 2026 ${esc(D.brand||'FitDesk')}</small>`;
+D.m.forEach((m,n)=>m.id||(m.id=100+D.m.length-n));
+$('foot').textContent=T('Demo: data is saved only in this browser.','Demo: data sirf isi browser mein save hota hai.');$('close').textContent=T('Close','Band karo');
+if(!role){$('nav').innerHTML='';$('area').innerHTML=langBtn();$('view').innerHTML=card('<b>Login</b>'+(D.pins?'':'<br><small>Demo PIN: Owner 1111, Staff 2222</small>'),'<input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button data-eye="1" aria-label="Show PIN">👁</button><button data-login="1">Login</button>');return}
+const mark=on=>on?'aria-current="page"':'';
+$('area').innerHTML=`<button data-menu="1">☰ ${L(tab)}</button>`+langBtn()+'<button data-out="1">Logout</button>';
+$('nav').innerHTML=(role=='Owner'?['Home','Members','Paisa','Team','Enquiry','Stock']:['Home','Members','Enquiry']).map(t=>`<button data-t="${t}" ${mark(t==tab)}>${L(t)}</button>`).join('');
+let top='';
+const month=a=>a.filter(x=>x.d.slice(0,7)==day().slice(0,7)).reduce((s,x)=>s+x.amt,0);
+if(tab=='Members')top=card(`${D.m.length} members, <span class="warn">${D.m.filter(m=>m.end<=day(7)).length} renewal alert</span>`,'')+`<input id="q" placeholder="${L('Naam ya phone se search')}" value="${esc(q)}">`;
+if(tab=='Paisa'){const i=month(D.pay),e=month(D.exp);top=card(`${T('This month: income','Is mahine: kamai')} ${rs(i)}, ${T('expenses','kharcha')} ${rs(e)}<br><b>Profit ${rs(i-e)}</b><br>${T('Total due','Total udhaar')} ${rs(D.m.reduce((s,m)=>s+m.due,0))}`,`<input id="upi" placeholder="${L('Aapki UPI ID')}" value="${esc(D.upi)}">`)+D.pay.slice(-5).reverse().map(p=>`<div>${p.d}: ${esc(p.name)} ${rs(p.amt)}</div>`).join('')}
+$('view').innerHTML=top+`<form id="f">${F[tab].map(([n,l,t])=>`<label>${L(l)}${n=='name'||(tab=='Members'&&n=='phone')?' *':tab=='Members'&&!Array.isArray(t)||n=='gender'?' (optional)':''}${Array.isArray(t)?`<select name="${n}">${t.map(o=>`<option value="${o}">${L(o)}</option>`).join('')}</select>`:`<input name="${n}" type="${t||'text'}" ${n=='name'||(tab=='Members'&&n=='phone')?'required':''} min="0">`}</label>`).join('')}<button>${L('Add karo')}</button></form><div id="list">${list()}</div>`;
+if(tab=='Home')$('f').remove()}
+const income=(name,amt)=>D.pay.push({name,amt,d:day()});
+const shrink=async file=>{try{const im=await createImageBitmap(file),c=document.createElement('canvas'),s=Math.min(im.width,im.height);c.width=c.height=96;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,96,96);return c.toDataURL('image/jpeg',.7)}catch(e){return ''}};
+document.onsubmit=async e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));
+if(o.photo)o.photo=o.photo.size?await shrink(o.photo):'';
+if(o.amt!==undefined)o.amt=+o.amt;
+if(tab=='Members'){const[days,fee]=PLAN[o.plan],paid=Math.min(+o.paid,fee);D.m.unshift({...o,end:day(days),due:fee-paid,last:day(-1),visits:0});if(paid)income(o.name,paid)}
+else D[KEY[tab]].unshift(tab=='Paisa'?{...o,d:day()}:o);
+save()};
+document.oninput=e=>{if(e.target.id=='upi'){D.upi=e.target.value.trim();try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(x){}}
+if(e.target.id=='q'){q=e.target.value.toLowerCase();$('list').innerHTML=list()}};
+document.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.eye){const p=$('pin');p.type=p.type=='password'?'text':'password';return}
+if(b.dataset.login){role=$('pin').value==pins().o?'Owner':$('pin').value==pins().s?'Staff':'';if(!role){$('pin').value='';$('pin').placeholder=L('Galat PIN');return}tab='Home';return draw()}
+if(b.dataset.menu){document.body.classList.toggle('menu');return}
+document.body.classList.remove('menu');
+if(b.dataset.out){role='';return draw()}
+if(b.dataset.close){$('box').style.display='none';return}
+if(b.dataset.a=='code'){const m=D.m.find(m=>m.id==$('mid').value.trim());if(!m){$('mid').value='';$('mid').placeholder=L('ID nahi mili');return}if(m.last!=day()){m.last=day();m.visits++}return save()}
+if(b.dataset.t){tab=b.dataset.t;return draw()}
+const a=b.dataset.a,i=+b.dataset.i;if(!a)return;
+const arr=tab=='Members'?D.m:D[KEY[tab]],r=arr[i];
+if(a=='qr')return qr(String(r.id),r.name+', ID '+r.id);
+if(a=='upi'){if(!D.upi){b.textContent=L('Pehle Paisa mein UPI ID daalo');return}return qr(`upi://pay?pa=${encodeURIComponent(D.upi)}&pn=Gym&am=${r.due}&cu=INR`,r.name+': '+rs(r.due))}
+if(a=='del'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent=L('Pakka?');return}arr.splice(i,1)}
+if(a=='in'&&r.last!=day()){r.last=day();r.visits++}
+if(a=='pay'){const box=document.createElement('input');box.type='number';box.value=r.due;box.min=1;const ok=document.createElement('button');ok.textContent=L('Jama karo');ok.onclick=ev=>{ev.stopPropagation();const v=Math.min(+box.value,r.due);if(v>0){r.due-=v;income(r.name,v)}save()};b.replaceWith(box,ok);return}
+if(a=='renew'){const[days,fee]=PLAN[r.plan];r.end=day(days,r.end>day()?r.end:day());r.due+=fee}
+if(a=='sell'&&+r.qty>0){r.qty--;income(r.name,r.amt)}
+save()};
+let ti=0,tn=0;setInterval(()=>{const p=[T('Manage members with ease','Members sambhalna aasaan','सदस्य संभालना आसान'),T('Never miss a renewal','Koi renewal miss nahi','कोई रिन्यूअल न छूटे'),T('Track fees and attendance','Fees aur attendance ek jagah','फ़ीस और हाज़िरी एक जगह')];const s=p[ti%3];$('typed').textContent=s.slice(0,Math.min(++tn,s.length));if(tn>s.length+18){tn=0;ti++}},80);
+draw();
+</script>
+</body>
+</html>
