@@ -181,7 +181,37 @@ em.ok{background:#14532d;color:#86efac}em.no{background:#4c1d1d;color:#fca5a5}
 #ft{color:#8aa0b2}
 .login #hero{background:linear-gradient(120deg,#0a0f14,#14532d,#0a0f14);background-size:300% 100%}
 #typed::after{color:#4ade80}
-.pon,.poff{padding:6px 10px;font-size:.75rem}.pon{background:#14532d!important;color:#86efac!important}.poff{color:#94a3b8!important}</style>
+.pon,.poff{padding:6px 10px;font-size:.75rem}.pon{background:#14532d!important;color:#86efac!important}.poff{color:#94a3b8!important}
+#gate{background:radial-gradient(circle at 20% 10%,#22c55e44,transparent 45%),radial-gradient(circle at 90% 90%,#0ea5e944,transparent 50%),#0a0f14!important}
+#gate .gl{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:360px}
+#gate .gbadge{font-size:3.2rem;width:96px;height:96px;display:grid;place-items:center;border-radius:28px;background:linear-gradient(135deg,#16a34a,#4ade80);box-shadow:0 0 50px #22c55e88;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.07);box-shadow:0 0 70px #22c55ecc}}
+#gate h2{font-size:2.6rem;letter-spacing:1px;margin:6px 0 0}
+#gate .gtag{margin:0;color:#4ade80;font-size:1.1rem}
+#gate .gchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#gate .gchips span{background:#ffffff14;border:1px solid #ffffff22;padding:6px 12px;border-radius:99px;font-size:.85rem}
+#gin{background:#fff!important;color:#111!important;border:0;border-radius:16px;padding:15px 28px;font-size:1.05rem;font-weight:700;width:100%;box-shadow:0 10px 30px #0008}
+#gin b{color:#4285f4;margin-right:8px;font-size:1.2rem}
+#gate small{color:#8aa0b2}
+.login #view .card{text-align:center;padding:22px;border-top:3px solid #22c55e!important}
+.login #view .card b{font-size:1.3rem}
+.login #view .card input{text-align:center;font-size:1.3rem;letter-spacing:6px}
+
+main{min-height:100vh;display:flex;flex-direction:column}
+#view{flex:1;min-height:60vh;padding-bottom:20px}
+#ft{margin-top:auto}
+body{padding-bottom:110px}
+#nav{display:flex;flex-direction:column;background:linear-gradient(180deg,#0f1c14,#0a0f14 60%)!important;border-right:1px solid #1f2b38}
+#nav .dh{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 18px;margin-bottom:8px;border-bottom:1px solid #1f2b38}
+#nav .dh span{font-size:2.2rem;width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#16a34a,#4ade80)}
+#nav .dh img{width:64px;height:64px;border-radius:20px;object-fit:contain;background:#fff;float:none}
+#nav .dh b{font-size:1.15rem;color:#fff}
+#nav .dh small{background:#14532d;color:#86efac;padding:2px 12px;border-radius:99px}
+#nav .df{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:12px;border-top:1px solid #1f2b38}
+#nav .df small{text-align:center;color:#64748b}
+#nav>button{padding:14px;font-size:1rem}
+#nav>button[aria-current]{background:#22c55e!important;color:#04130a!important}
+</style>
 </head>
 <body>
 <svg id="anim" viewBox="0 0 200 220" aria-hidden="true"><g fill="none" stroke="#ff7a1a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M75 205 82 165 100 140 118 165 125 205M100 140V95"/><circle cx="100" cy="72" r="13"/><g class="lift"><path d="M20 55H180M32 35V75M45 40V70M168 35V75M155 40V70"/></g><path class="a1" d="M100 98 70 95 68 55M100 98 130 95 132 55"/></g></svg>
@@ -375,14 +405,68 @@ if(!(D.plansOn||[]).includes(n)&&PLAN[n]&&!shown().includes(n)){D.plansOn=[...sh
 draw();
 })();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+const SUP={wa:'916265995973',phone:'+916265995973',email:'garvitmodak913@gmail.com',time:'4 PM - 12 AM'};
+const base=draw;
+const W=(p,t)=>`https://wa.me/${p?'91'+String(p).replace(/\D/g,'').slice(-10):''}?text=${encodeURIComponent(t)}`;
+const share=async(blob,name)=>{const f=new File([blob],name,{type:blob.type});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name=='AbortError')return}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()};
+draw=function(){
+base();
+if(!role){$('view').insertAdjacentHTML('beforeend',`<button data-forgot="1">${T('Forgot PIN? Verify with Google','PIN bhool gaye? Google se verify karo','PIN भूल गए? Google से सत्यापित करें')}</button>`);return}
+if(tab=='Members'&&role=='Owner')$('view').insertAdjacentHTML('afterbegin',`<button data-csv="1">\u2b07 ${T('Members Excel','Members Excel','सदस्य Excel')}</button>`);
+document.querySelectorAll('details.card[data-id]').forEach(d=>{const m=D.m.find(x=>x.id==d.dataset.id);if(!m)return;
+d.querySelector('.row').insertAdjacentHTML('beforeend',`<button data-pdf="${m.id}">PDF</button>`+(m.note?`<a target="_blank" rel="noopener" href="${W(m.phone,T('Hi '+m.name+', your workout/diet plan: ','Hi '+m.name+', aapka workout/diet plan: ')+m.note)}">${T('Send plan','Plan bhejo','प्लान भेजें')}</a>`:''))});
+if(tab=='Team'){const mk=day().slice(0,7);document.querySelectorAll('#list .card').forEach((c,i)=>{const s=D.staff[i];if(!s)return;const n=(s.att||[]).filter(x=>x.slice(0,7)==mk).length,r=c.querySelector('.row');
+r.insertAdjacentHTML('beforebegin',`<br><small>${n} ${T('days present','din present','दिन उपस्थित')}, ${T('salary due','salary banti hai','वेतन')} ${rs(Math.round((+s.amt||0)*n/30))}</small>`);
+r.insertAdjacentHTML('afterbegin',`<button data-sa="${i}">${(s.att||[]).includes(day())?'\u2713':T('Present','Present','उपस्थित')}</button>`)})}
+if(tab!='Home')return;
+const due=D.m.filter(m=>m.end<=day(7)).sort((a,b)=>a.end<b.end?-1:1);
+$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Renewals due (7 days)','Renewal due (7 din)','रिन्यूअल बाकी (7 दिन)')}</b>${due.map(m=>`<div class="plan"><span class="u">${esc(m.name)}<small>${m.end}</small></span><a target="_blank" rel="noopener" href="${W(m.phone,T('Hi '+m.name+', your gym membership ends on '+m.end+'. Please renew.','Hi '+m.name+', aapki gym membership '+m.end+' ko khatam ho rahi hai. Renew kara lijiye.'))}">WhatsApp</a></div>`).join('')||'<small>-</small>'}</div>`);
+const sup=[SUP.wa&&`<a target="_blank" rel="noopener" href="https://wa.me/${SUP.wa}">WhatsApp</a>`,SUP.phone&&`<a href="tel:${SUP.phone}">Call</a>`,SUP.email&&`<a href="mailto:${SUP.email}">Email</a>`].filter(Boolean).join('');
+$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Help and Support','Help aur Support','सहायता')}</b>${SUP.time?`<small>${SUP.time}</small>`:''}${sup?`<div class="row">${sup}</div>`:''}<details><summary>FAQ</summary><p>${T('Forgot PIN: tap "Forgot PIN" on the login screen and verify with Google.','PIN bhool gaye: login screen pe "Forgot PIN" dabao aur Google se verify karo.','PIN भूल गए: लॉगिन पर "Forgot PIN" दबाएँ और Google से सत्यापित करें।')}</p><p>${T('Data is saved to your Gmail account and syncs on all your devices.','Data aapki Gmail ke account mein save hota hai aur sab device pe sync hota hai.','डेटा आपके Gmail खाते में सेव होता है और सब डिवाइस पर सिंक होता है।')}</p><p>${T('Take a backup from Home, Backup.','Backup ke liye Home mein Backup dabao.','बैकअप के लिए होम में Backup दबाएँ।')}</p></details><small>FitDesk v1.1</small></div>`)};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.forgot){try{await firebase.auth().currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
+b.outerHTML=`<div class="card"><input id="rp" inputmode="numeric" placeholder="${T('New Owner PIN (4-6 digits)','Naya Owner PIN (4-6 number)','नया मालिक PIN (4-6 अंक)')}"><button data-setpin="1">OK</button></div>`}catch(x){b.textContent=T('Verification failed','Verify nahi hua','सत्यापन असफल')}return}
+if(b.dataset.setpin){const v=$('rp').value.trim();if(!/^\d{4,6}$/.test(v)||v==pins().s){$('rp').value='';$('rp').placeholder=T('Use 4-6 digits, different from Staff PIN','4-6 number, Staff PIN se alag','4-6 अंक, स्टाफ PIN से अलग');return}
+D.pins={...pins(),o:v};draw();return}
+if(b.dataset.csv){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',rows=[['Name','Phone','Plan','Expiry','Due','Last visit','Visits','Gender','Address']].concat(D.m.map(m=>[m.name,m.phone,m.plan,m.end,m.due,m.last,m.visits,m.gender,m.address]));
+share(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}),'members-'+day()+'.csv')}
+if(b.dataset.pdf){const m=D.m.find(x=>x.id==b.dataset.pdf);if(!window.jspdf){b.textContent='Internet?';return}
+const d=new window.jspdf.jsPDF(),p=D.pay.filter(x=>x.name==m.name).slice(-6);let y=40;
+d.setFontSize(20);d.text(String(D.brand||'FitDesk'),20,25);d.setFontSize(12);
+[`Receipt date: ${day()}`,`Member: ${m.name} (ID ${m.id})`,`Plan: ${m.plan}`,`Valid till: ${m.end}`,`Balance due: Rs ${m.due}`,'','Recent payments:',...p.map(x=>`${x.d}   Rs ${x.amt}`)].forEach(t=>{d.text(t,20,y);y+=9});
+share(d.output('blob'),'receipt-'+m.name.replace(/\W+/g,'_')+'.pdf')}
+if(b.dataset.sa){const s=D.staff[+b.dataset.sa];if(!(s.att=s.att||[]).includes(day()))s.att.push(day());draw()}});
+draw();
+})();
+</script>
+<script>
+(function(){
+const base=draw;
+draw=function(){
+base();
+const nav=$('nav');
+if(!role||!nav.children.length)return;
+nav.insertAdjacentHTML('afterbegin',`<div class="dh">${D.logo?`<img src="${D.logo}" alt="">`:'<span>🏋️</span>'}<b class="u">${esc(D.brand||'FitDesk')}</b><small>${role=='Owner'?T('Owner','Owner','मालिक'):T('Staff','Staff','स्टाफ')}</small></div>`);
+nav.insertAdjacentHTML('beforeend',`<div class="df"><button data-sup="1">\ud83d\udcac ${T('Help and Support','Help aur Support','सहायता')}</button><button data-out="1">\ud83d\udeaa Logout</button><small>FitDesk v1.1</small></div>`);
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.sup)return;
+tab='Home';document.body.classList.remove('menu');draw();const c=document.querySelectorAll('#view .card');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth'})});
+draw();
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
 (function(){
-const gate=document.createElement('div');
-gate.style.cssText='position:fixed;inset:0;z-index:50;background:#0b1f3a;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center';
-gate.innerHTML='<h2 style="margin:0">FitDesk</h2><p id="gmsg">Loading...</p><button id="gin" hidden>Sign in with Google</button><button id="gret" hidden>Logout</button>';
+const gate=document.createElement('div');gate.id='gate';
+gate.style.cssText='position:fixed;inset:0;z-index:50;background:#0a0f14;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center';
+gate.innerHTML='<div class="gl"><div class="gbadge">🏋️</div><h2>FitDesk</h2><p class="gtag">Run your gym smarter</p><div class="gchips"><span>👥 Members</span><span>💰 Fees</span><span>✅ Attendance</span><span>📲 WhatsApp</span><span>📊 Reports</span></div><p id="gmsg">Loading...</p><button id="gin" hidden><b>G</b> Continue with Google</button><button id="gret" hidden>Logout</button><small>Secure Google login. Your data syncs to your account.</small></div>';
 document.body.append(gate);
 const msg=t=>{document.getElementById('gmsg').textContent=t};
 const gin=document.getElementById('gin'),gret=document.getElementById('gret');
