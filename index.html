@@ -211,6 +211,29 @@ body{padding-bottom:110px}
 #nav .df small{text-align:center;color:#64748b}
 #nav>button{padding:14px;font-size:1rem}
 #nav>button[aria-current]{background:#22c55e!important;color:#04130a!important}
+
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:200% 0}}
+#view>*{animation:up .55s both}
+#view>*:nth-child(2){animation-delay:.08s}#view>*:nth-child(3){animation-delay:.16s}#view>*:nth-child(4){animation-delay:.24s}#view>*:nth-child(5){animation-delay:.32s}#view>*:nth-child(n+6){animation-delay:.4s}
+#top{position:relative;overflow:hidden}
+#top::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff22 50%,transparent 70%) 0 0/200% 100%;animation:shine 4s linear infinite;pointer-events:none}
+#top h2{font-size:2rem;text-shadow:0 2px 14px #000}
+body .tiles .card:nth-child(1){background:linear-gradient(135deg,#22c55e33,#121a24 70%)!important;border-left-color:#22c55e!important}
+body .tiles .card:nth-child(2){background:linear-gradient(135deg,#f43f5e33,#121a24 70%)!important;border-left-color:#f43f5e!important}
+body .tiles .card:nth-child(3){background:linear-gradient(135deg,#f59e0b33,#121a24 70%)!important;border-left-color:#f59e0b!important}
+body .tiles .card:nth-child(4){background:linear-gradient(135deg,#8b5cf633,#121a24 70%)!important;border-left-color:#8b5cf6!important}
+body .tiles .card:nth-child(5){background:linear-gradient(135deg,#38bdf833,#121a24 70%)!important;border-left-color:#38bdf8!important}
+body .tiles .card:nth-child(2) strong{color:#fb7185}body .tiles .card:nth-child(3) strong{color:#fbbf24}body .tiles .card:nth-child(4) strong{color:#a78bfa}body .tiles .card:nth-child(5) strong{color:#7dd3fc}
+body .tiles strong{font-size:3rem;text-shadow:0 0 22px currentColor}
+.card{transition:transform .2s,box-shadow .2s}.card:active{transform:scale(.985)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.two .card{margin:0}
+.donut{width:100%;max-width:120px;display:block;margin:6px auto}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 8px}
+.danger{border:1px solid #7f1d1d!important}
+.danger button{background:#7f1d1d;color:#fff;border:0}
+@media(max-width:400px){.two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -459,6 +482,35 @@ tab='Home';document.body.classList.remove('menu');draw();const c=document.queryS
 draw();
 })();
 </script>
+<script>
+(function(){
+const base=draw;
+const keep=()=>{try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(e){}};
+draw=function(){
+base();
+if(!role||tab!='Home')return;
+const t=document.querySelector('.tiles'),top=$('top');
+if(top&&D.cover)top.style.backgroundImage=`linear-gradient(#000a,#000d),url(${D.cover})`,top.style.backgroundSize='cover';
+const days=[];for(let i=6;i>=0;i--)days.push(day(-i));
+const cnt=days.map(d=>D.m.filter(m=>(m.att||[]).includes(d)).length),mx=Math.max(...cnt,1);
+const bars=cnt.map((c,i)=>`<rect x="${14+i*40}" y="${80-c/mx*64}" width="24" height="${c/mx*64+1}" rx="6" fill="url(#bg2)"/><text x="${26+i*40}" y="96" fill="#7c8b99" font-size="9" text-anchor="middle">${new Date(days[i]+'T12:00').toLocaleDateString('en',{weekday:'short'}).slice(0,2)}</text><text x="${26+i*40}" y="${76-c/mx*64}" fill="#e8f0f5" font-size="9" text-anchor="middle">${c||''}</text>`).join('');
+const a=D.m.filter(m=>m.end>day(7)).length,w=D.m.filter(m=>m.end>=day()&&m.end<=day(7)).length,x=D.m.filter(m=>m.end<day()).length,tot=Math.max(a+w+x,1);
+let off=0;const seg=(n,c)=>{const l=n/tot*100,s=`<circle r="15.9" cx="21" cy="21" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${l} ${100-l}" stroke-dashoffset="${-off}" transform="rotate(-90 21 21)"/>`;off+=l;return s};
+const pie=`<svg viewBox="0 0 42 42" class="donut"><circle r="15.9" cx="21" cy="21" fill="none" stroke="#1f2b38" stroke-width="6"/>${seg(a,'#22c55e')+seg(w,'#fbbf24')+seg(x,'#f43f5e')}<text x="21" y="23" fill="#fff" font-size="8" font-weight="700" text-anchor="middle">${D.m.length}</text></svg>`;
+const html=`<div class="two"><div class="card"><b>${T('Last 7 days','Pichhle 7 din','पिछले 7 दिन')}</b><svg viewBox="0 0 290 100" class="chart"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>${bars}</svg></div><div class="card"><b>${T('Memberships','Memberships','मेंबरशिप')}</b>${pie}<small><i class="dot" style="background:#22c55e"></i>${a} ${T('active','active','सक्रिय')} <i class="dot" style="background:#fbbf24"></i>${w} ${T('soon','jaldi','जल्द')} <i class="dot" style="background:#f43f5e"></i>${x} ${T('expired','expired','समाप्त')}</small></div></div>`;
+if(t)t.insertAdjacentHTML('afterend',html);
+document.querySelectorAll('.tiles strong').forEach(e=>{const n=+e.textContent;if(!(n>0))return;let i=0;const s=setInterval(()=>{i++;e.textContent=Math.round(n*i/20);if(i>=20)clearInterval(s)},30)});
+if(role!='Owner')return;
+$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Gym cover photo','Gym ki cover photo','जिम की कवर फ़ोटो')}</b><input id="cv" type="file" accept="image/*"></div><div class="card danger"><b>${T('Danger zone','Danger zone','खतरा क्षेत्र')}</b><small>${T('Reset clears all gym data. Delete removes your cloud data and your FitDesk login for this Gmail.','Reset se gym ka saara data saaf hoga. Delete se aapka cloud data aur is Gmail ka FitDesk login hat jayega.','रीसेट से सारा डेटा साफ़ होगा। डिलीट से क्लाउड डेटा और इस Gmail का FitDesk लॉगिन हट जाएगा।')}</small><div class="row"><button data-dz="reset">${T('Reset all data','Saara data reset','सारा डेटा रीसेट')}</button><button data-dz="wipe">${T('Delete my data','Mera data delete','मेरा डेटा डिलीट')}</button></div></div>`)};
+document.addEventListener('change',async e=>{if(e.target.id!='cv'||!e.target.files[0])return;
+try{const im=await createImageBitmap(e.target.files[0]),k=640/Math.max(im.width,im.height,640),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.cover=c.toDataURL('image/jpeg',.6);keep();draw()}catch(x){}});
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.dz){try{await firebase.auth().currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){b.textContent=T('Verification failed','Verify nahi hua','सत्यापन असफल');return}
+const w=b.dataset.dz=='wipe'?'DELETE':'RESET';b.closest('.row').innerHTML=`<input id="dzw" placeholder="${T('Type '+w+' to confirm','Confirm ke liye '+w+' likho')}"><button data-go="${b.dataset.dz}" data-w="${w}">OK</button>`;return}
+if(b.dataset.go){if($('dzw').value.trim()!=b.dataset.w){$('dzw').value='';return}b.textContent='...';const r=window.fdWipe&&await window.fdWipe(b.dataset.go=='wipe');if(r){b.textContent=T('Failed: ','Fail: ')+r}}});
+draw();
+})();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
@@ -486,6 +538,10 @@ return ref.set({data:j,updated:Date.now()}).then(()=>{if(last===j){dirty=false;s
 gin.onclick=()=>auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>msg('Login fail: '+e.code+'. Link Chrome mein kholo.'));
 const leave=()=>auth.signOut().then(()=>{store('fitdesk',null);store('fd_dirty',null);location.reload()});
 out.onclick=()=>{if(dirty){alert('Abhi data cloud pe save nahi hua. Internet on karke thodi der ruko.');return}leave()};
+window.fdWipe=async del=>{try{if(stop)stop();clearInterval(tm);
+if(del){await ref.delete();store('fitdesk',null);store('fd_dirty',null);await auth.currentUser.delete()}
+else{D={m:[],pay:[],exp:[],staff:[],enq:[],stock:[],ord:[],uid};await ref.set({data:JSON.stringify(D),updated:Date.now()});store('fitdesk',JSON.stringify(D));store('fd_dirty',null)}
+}catch(e){return e.code||'error'}location.reload()};
 gret.onclick=()=>auth.signOut().then(()=>location.reload());
 auth.onAuthStateChanged(u=>{
 if(stop)stop();
@@ -501,7 +557,7 @@ if(s.exists){const j=s.data().data;if(j!==last){D=JSON.parse(j);D.uid=uid;last=J
 else if(!s.metadata.fromCache){push();open()}
 else if(D.uid===uid){last=JSON.stringify(D);open()}
 },e=>{ready=false;gate.style.display='flex';msg('Database error: '+e.code+'. Firestore Rules publish karo.')})});
-setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
+const tm=setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
 })();
 </script>
 </body>
