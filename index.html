@@ -234,6 +234,20 @@ body .tiles strong{font-size:3rem;text-shadow:0 0 22px currentColor}
 .danger{border:1px solid #7f1d1d!important}
 .danger button{background:#7f1d1d;color:#fff;border:0}
 @media(max-width:400px){.two{grid-template-columns:1fr}}
+
+#gate{overflow:hidden}
+#gate .gv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+#gate .gshade{position:absolute;inset:0;background:linear-gradient(180deg,#0a0f14cc,#0a0f1488 40%,#0a0f14ee)}
+#gate .gl{position:relative;z-index:1}
+#gate .gl{background:#0a0f1455;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid #ffffff22;border-radius:28px;padding:28px 22px}
+body.login::before{content:"";position:fixed;inset:0;z-index:0;background:linear-gradient(#0a0f14cc,#0a0f14f2),url(gym-dark.jpg) center/cover;animation:kb 20s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translateX(-2%)}}
+.login #view .card{background:#0a0f1499!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff2a!important}
+.login #hero{background:linear-gradient(120deg,#0a0f1488,#14532d99,#0a0f1488)!important;border:1px solid #ffffff22;backdrop-filter:blur(8px)}
+#nav .dh{background:linear-gradient(#0a0f1499,#0a0f14ee),url(gym-bright.jpg) center/cover;border-radius:18px;padding:20px 8px;border:1px solid #1f2b38}
+.quote{padding:0!important;overflow:hidden}
+.quote img{width:100%;display:block;float:none;border-radius:0;height:auto}
+@media(prefers-reduced-motion:reduce){body.login::before{animation:none}}
 </style>
 </head>
 <body>
@@ -490,7 +504,7 @@ draw=function(){
 base();
 if(!role||tab!='Home')return;
 const t=document.querySelector('.tiles'),top=$('top');
-if(top&&D.cover)top.style.backgroundImage=`linear-gradient(#000a,#000d),url(${D.cover})`,top.style.backgroundSize='cover';
+if(top){top.style.backgroundImage=`linear-gradient(#0007,#000c),url(${D.cover||'gym-dark.jpg'})`;top.style.backgroundSize='cover';top.style.backgroundPosition='center'}
 const days=[];for(let i=6;i>=0;i--)days.push(day(-i));
 const cnt=days.map(d=>D.m.filter(m=>(m.att||[]).includes(d)).length),mx=Math.max(...cnt,1);
 const bars=cnt.map((c,i)=>`<rect x="${14+i*40}" y="${80-c/mx*64}" width="24" height="${c/mx*64+1}" rx="6" fill="url(#bg2)"/><text x="${26+i*40}" y="96" fill="#7c8b99" font-size="9" text-anchor="middle">${new Date(days[i]+'T12:00').toLocaleDateString('en',{weekday:'short'}).slice(0,2)}</text><text x="${26+i*40}" y="${76-c/mx*64}" fill="#e8f0f5" font-size="9" text-anchor="middle">${c||''}</text>`).join('');
@@ -500,6 +514,7 @@ const pie=`<svg viewBox="0 0 42 42" class="donut"><circle r="15.9" cx="21" cy="2
 const html=`<div class="two"><div class="card"><b>${T('Last 7 days','Pichhle 7 din','पिछले 7 दिन')}</b><svg viewBox="0 0 290 100" class="chart"><defs><linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs>${bars}</svg></div><div class="card"><b>${T('Memberships','Memberships','मेंबरशिप')}</b>${pie}<small><i class="dot" style="background:#22c55e"></i>${a} ${T('active','active','सक्रिय')} <i class="dot" style="background:#fbbf24"></i>${w} ${T('soon','jaldi','जल्द')} <i class="dot" style="background:#f43f5e"></i>${x} ${T('expired','expired','समाप्त')}</small></div></div>`;
 if(t)t.insertAdjacentHTML('afterend',html);
 document.querySelectorAll('.tiles strong').forEach(e=>{const n=+e.textContent;if(!(n>0))return;let i=0;const s=setInterval(()=>{i++;e.textContent=Math.round(n*i/20);if(i>=20)clearInterval(s)},30)});
+$('view').insertAdjacentHTML('beforeend','<div class="card quote"><img src="quote.jpg" alt="Do it"></div>');
 if(role!='Owner')return;
 $('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Gym cover photo','Gym ki cover photo','जिम की कवर फ़ोटो')}</b><input id="cv" type="file" accept="image/*"></div><div class="card danger"><b>${T('Danger zone','Danger zone','खतरा क्षेत्र')}</b><small>${T('Reset clears all gym data. Delete removes your cloud data and your FitDesk login for this Gmail.','Reset se gym ka saara data saaf hoga. Delete se aapka cloud data aur is Gmail ka FitDesk login hat jayega.','रीसेट से सारा डेटा साफ़ होगा। डिलीट से क्लाउड डेटा और इस Gmail का FitDesk लॉगिन हट जाएगा।')}</small><div class="row"><button data-dz="reset">${T('Reset all data','Saara data reset','सारा डेटा रीसेट')}</button><button data-dz="wipe">${T('Delete my data','Mera data delete','मेरा डेटा डिलीट')}</button></div></div>`)};
 document.addEventListener('change',async e=>{if(e.target.id!='cv'||!e.target.files[0])return;
@@ -518,7 +533,7 @@ draw();
 (function(){
 const gate=document.createElement('div');gate.id='gate';
 gate.style.cssText='position:fixed;inset:0;z-index:50;background:#0a0f14;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center';
-gate.innerHTML='<div class="gl"><div class="gbadge">🏋️</div><h2>FitDesk</h2><p class="gtag">Run your gym smarter</p><div class="gchips"><span>👥 Members</span><span>💰 Fees</span><span>✅ Attendance</span><span>📲 WhatsApp</span><span>📊 Reports</span></div><p id="gmsg">Loading...</p><button id="gin" hidden><b>G</b> Continue with Google</button><button id="gret" hidden>Logout</button><small>Secure Google login. Your data syncs to your account.</small></div>';
+gate.innerHTML='<video class="gv" autoplay muted loop playsinline preload="auto" poster="login.jpg" src="login.mp4"></video><div class="gshade"></div><div class="gl"><div class="gbadge">🏋️</div><h2>FitDesk</h2><p class="gtag">Run your gym smarter</p><div class="gchips"><span>👥 Members</span><span>💰 Fees</span><span>✅ Attendance</span><span>📲 WhatsApp</span><span>📊 Reports</span></div><p id="gmsg">Loading...</p><button id="gin" hidden><b>G</b> Continue with Google</button><button id="gret" hidden>Logout</button><small>Secure Google login. Your data syncs to your account.</small></div>';
 document.body.append(gate);
 const msg=t=>{document.getElementById('gmsg').textContent=t};
 const gin=document.getElementById('gin'),gret=document.getElementById('gret');
