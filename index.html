@@ -297,6 +297,17 @@ body.login::before{content:"";position:fixed;inset:0;z-index:0;background:linear
 #lock .gopay2{background:none;border:1px solid #22c55e;color:#4ade80}
 #lock button{background:#182331;color:#e8f0f5;border:1px solid #243346;border-radius:12px;padding:10px 18px}
 .billbar button{background:#fff;color:#111;border:0;padding:6px 14px;border-radius:99px;font-weight:700}
+
+/* FitDesk Business SaaS v4 additions */
+#fdv4{display:grid;gap:14px}
+.fdgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.fdstat{padding:16px;border:1px solid var(--line);background:#121a24;border-radius:16px;min-height:104px}
+.fdstat small{display:block;color:#8aa0b2;font-size:.78rem}.fdstat b{display:block;font-size:1.75rem;margin-top:6px}.fdstat .sub{font-size:.78rem;color:#94a3b8;font-weight:500}
+.fdgreen b{color:#4ade80}.fdred b{color:#fb7185}.fdyellow b{color:#fbbf24}.fdblue b{color:#7dd3fc}.fdpurple b{color:#a78bfa}
+.fdsection{background:#121a24;border:1px solid var(--line);border-radius:16px;padding:16px}.fdsection h3{margin:0 0 12px;font-size:1rem}.fdrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.fdrow:last-child{border-bottom:0}.fdrow .left{min-width:0}.fdrow .left b{display:block}.fdrow .left small{color:#8aa0b2}.fdactions{display:flex;gap:6px;flex-wrap:wrap}.fdpill{display:inline-block;padding:4px 9px;border-radius:999px;font-size:.72rem;font-weight:700;background:#1b2a36;color:#b8c8d4}.fdpill.green{background:#14532d;color:#86efac}.fdpill.red{background:#4c1d1d;color:#fca5a5}.fdpill.yellow{background:#713f12;color:#fde68a}.fdpill.blue{background:#0c4a6e;color:#bae6fd}
+.fdchart{width:100%;height:180px}.fdempty{text-align:center;color:#718096;padding:18px}.fdbar{height:9px;background:#0a0f14;border-radius:99px;overflow:hidden}.fdbar i{display:block;height:100%;border-radius:99px;background:#22c55e}.fdnav{display:grid!important;grid-template-columns:repeat(2,1fr);gap:6px!important;padding:8px!important}.fdnav button{font-size:.9rem!important}.fdquick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.fdquick button{text-align:left;padding:13px;background:#0f171f;border:1px solid #263746}.fdnotice{border:1px solid #3f3215;background:#201b0d;padding:12px;border-radius:14px;color:#fde68a}.fdnotice strong{display:block;color:#fff;margin-bottom:3px}
+@media(max-width:650px){.fdgrid{grid-template-columns:1fr 1fr}.fdsection{padding:13px}.fdquick{grid-template-columns:1fr 1fr}}
+@media(max-width:390px){.fdgrid{grid-template-columns:1fr}.fdquick{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -514,7 +525,7 @@ if(tab!='Home')return;
 const due=D.m.filter(m=>m.end<=day(7)).sort((a,b)=>a.end<b.end?-1:1);
 $('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Renewals due (7 days)','Renewal due (7 din)','रिन्यूअल बाकी (7 दिन)')}</b>${due.map(m=>`<div class="plan"><span class="u">${esc(m.name)}<small>${m.end}</small></span><a target="_blank" rel="noopener" href="${W(m.phone,T('Hi '+m.name+', your gym membership ends on '+m.end+'. Please renew.','Hi '+m.name+', aapki gym membership '+m.end+' ko khatam ho rahi hai. Renew kara lijiye.'))}">WhatsApp</a></div>`).join('')||'<small>-</small>'}</div>`);
 const sup=[SUP.wa&&`<a target="_blank" rel="noopener" href="https://wa.me/${SUP.wa}">WhatsApp</a>`,SUP.phone&&`<a href="tel:${SUP.phone}">Call</a>`,SUP.email&&`<a href="mailto:${SUP.email}">Email</a>`].filter(Boolean).join('');
-$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Help and Support','Help aur Support','सहायता')}</b>${SUP.time?`<small>${SUP.time}</small>`:''}${sup?`<div class="row">${sup}</div>`:''}<details><summary>FAQ</summary><p>${T('Forgot PIN: tap "Forgot PIN" on the login screen and verify with Google.','PIN bhool gaye: login screen pe "Forgot PIN" dabao aur Google se verify karo.','PIN भूल गए: लॉगिन पर "Forgot PIN" दबाएँ और Google से सत्यापित करें।')}</p><p>${T('Data is saved to your Gmail account and syncs on all your devices.','Data aapki Gmail ke account mein save hota hai aur sab device pe sync hota hai.','डेटा आपके Gmail खाते में सेव होता है और सब डिवाइस पर सिंक होता है।')}</p><p>${T('Take a backup from Home, Backup.','Backup ke liye Home mein Backup dabao.','बैकअप के लिए होम में Backup दबाएँ।')}</p></details><small>FitDesk v1.1</small></div>`)};
+$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Help and Support','Help aur Support','सहायता')}</b>${SUP.time?`<small>${SUP.time}</small>`:''}${sup?`<div class="row">${sup}</div>`:''}<details><summary>FAQ</summary><p>${T('Forgot PIN: tap "Forgot PIN" on the login screen and verify with Google.','PIN bhool gaye: login screen pe "Forgot PIN" dabao aur Google se verify karo.','PIN भूल गए: लॉगिन पर "Forgot PIN" दबाएँ और Google से सत्यापित करें।')}</p><p>${T('Data is saved to your Gmail account and syncs on all your devices.','Data aapki Gmail ke account mein save hota hai aur sab device pe sync hota hai.','डेटा आपके Gmail खाते में सेव होता है और सब डिवाइस पर सिंक होता है।')}</p><p>${T('Take a backup from Home, Backup.','Backup ke liye Home mein Backup dabao.','बैकअप के लिए होम में Backup दबाएँ।')}</p></details><small>FitDesk v4.0</small></div>`)};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.forgot){try{await firebase.auth().currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
 b.outerHTML=`<div class="card"><input id="rp" inputmode="numeric" placeholder="${T('New Owner PIN (4-6 digits)','Naya Owner PIN (4-6 number)','नया मालिक PIN (4-6 अंक)')}"><button data-setpin="1">OK</button></div>`}catch(x){b.textContent=T('Verification failed','Verify nahi hua','सत्यापन असफल')}return}
@@ -539,7 +550,7 @@ base();
 const nav=$('nav');
 if(!role||!nav.children.length)return;
 nav.insertAdjacentHTML('afterbegin',`<div class="dh">${D.logo?`<img src="${D.logo}" alt="">`:'<img class="mk" src="logo-mark.png" alt="">'}<b class="u">${esc(D.brand||'FitDesk')}</b><small>${role=='Owner'?T('Owner','Owner','मालिक'):T('Staff','Staff','स्टाफ')}</small></div>`);
-nav.insertAdjacentHTML('beforeend',`<div class="df"><button data-sup="1">\ud83d\udcac ${T('Help and Support','Help aur Support','सहायता')}</button><button data-out="1">\ud83d\udeaa Logout</button><small>FitDesk v1.1</small></div>`);
+nav.insertAdjacentHTML('beforeend',`<div class="df"><button data-sup="1">\ud83d\udcac ${T('Help and Support','Help aur Support','सहायता')}</button><button data-out="1">\ud83d\udeaa Logout</button><small>FitDesk v4.0</small></div>`);
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.sup)return;
 tab='Home';document.body.classList.remove('menu');draw();const c=document.querySelectorAll('#view .card');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth'})});
@@ -726,6 +737,107 @@ else if(!s.metadata.fromCache){push();open()}
 else if(D.uid===uid){last=JSON.stringify(D);open()}
 },e=>{ready=false;gate.style.display='flex';msg('Database error: '+e.code+'. Firestore Rules publish karo.')})});
 const tm=setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
+})();
+</script>
+
+<script>
+/* FitDesk v4: owner dashboard, automation center, reports, follow-up queue and exports. */
+(function(){
+  const base=draw;
+  const AKEY='fitdesk_auto';
+  const defaults={expiryDays:7,absentDays:10,reminders:true,daily:true,birthday:true,followup:true};
+  const getA=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(AKEY)||'{}')}}catch(e){return {...defaults}}};
+  const setA=o=>{try{localStorage.setItem(AKEY,JSON.stringify(o))}catch(e){}};
+  const today=()=>day();
+  const monthKey=()=>today().slice(0,7);
+  const money=a=>a.reduce((s,x)=>s+(+x.amt||0),0);
+  const inMonth=(x,k=monthKey())=>String(x.d||'').slice(0,7)===k;
+  const months=()=>{const out=[],n=new Date();for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);out.push(d.toLocaleDateString('en-CA').slice(0,7))}return out};
+  const status=m=>m.end<today()?'Expired':(m.end<=day(getA().expiryDays)?'Expiring':'Active');
+  const wa2=(m,msg)=>`https://wa.me/${String(m.phone||'').replace(/\D/g,'').slice(-10)?'91'+String(m.phone||'').replace(/\D/g,'').slice(-10):''}?text=${encodeURIComponent(msg)}`;
+  const reminder=(m,type)=>{
+    if(type==='fee') return `Hi ${m.name}, this is a reminder from ${D.brand||'our gym'}. Your pending fee is ${rs(m.due)}. Please clear it at your convenience. Thank you.`;
+    if(type==='birthday') return `Happy Birthday ${m.name}! 🎉 Wishing you a healthy and successful year from ${D.brand||'our gym'}.`;
+    if(type==='absent') return `Hi ${m.name}, we missed you at ${D.brand||'our gym'}. Hope you're doing well. Come back and keep your fitness routine going!`;
+    if(type==='followup') return `Hi ${m.name}, following up from ${D.brand||'our gym'} regarding your enquiry. Let us know if you would like to visit the gym.`;
+    return `Hi ${m.name}, your membership at ${D.brand||'our gym'} ${m.end<today()?'has expired':'expires on '+m.end}. Please renew to continue your workouts. Thank you.`;
+  };
+  const openWA=(m,t)=>window.open(wa2(m,reminder(m,t)),'_blank','noopener');
+  const stat=(label,val,cls,sub='')=>`<div class="fdstat ${cls||''}"><small>${label}</small><b>${val}</b>${sub?`<span class="sub">${sub}</span>`:''}</div>`;
+  const row=(name,small,action='',pill='')=>`<div class="fdrow"><div class="left"><b>${esc(name)}</b><small>${esc(small||'')}</small></div><div class="fdactions">${pill?`<span class="fdpill ${pill[1]||''}">${pill[0]}</span>`:''}${action}</div></div>`;
+  const actionWA=(m,type,label='WhatsApp')=>`<button data-fdwa="${m.id}" data-fdtype="${type}">${label}</button>`;
+  const dashboard=()=>{
+    const a=getA(), now=today(), exp=D.m.filter(m=>m.end<now), soon=D.m.filter(m=>m.end>=now&&m.end<=day(a.expiryDays)), due=D.m.filter(m=>+m.due>0), absent=D.m.filter(m=>m.last<day(a.absentDays)), active=D.m.filter(m=>m.end>=now), present=D.m.filter(m=>m.last===now), income=money(D.pay.filter(x=>inMonth(x))), expense=money(D.exp.filter(x=>inMonth(x))),
+      birthdays=D.m.filter(m=>m.dob&&m.dob.slice(5)===now.slice(5)), follow=D.enq.filter(x=>x.date&&x.date<=now&&!x.joined);
+    const alerts=exp.length+soon.length+due.length+absent.length+follow.length;
+    return `<div id="fdv4">
+      <div class="fdgrid">${stat('Active members',active.length,'fdgreen',`${present.length} checked in today`)}${stat('Expiring / expired',soon.length+exp.length,'fdred',`${soon.length} in next ${a.expiryDays} days`)}${stat('Fees pending',rs(due.reduce((s,m)=>s+(+m.due||0),0)),'fdyellow',`${due.length} members`)}${stat('This month income',rs(income),'fdblue',`Expenses ${rs(expense)}`)}</div>
+      ${alerts?`<div class="fdnotice"><strong>${alerts} action${alerts===1?'':'s'} need attention</strong>${exp.length} expired · ${soon.length} expiring · ${due.length} pending fees · ${absent.length} absent · ${follow.length} follow-ups</div>`:''}
+      <div class="fdsection"><h3>Quick actions</h3><div class="fdquick"><button data-fdtab="Members">+ Add / manage members</button><button data-fdtab="Automation">Open automation center</button><button data-fdtab="Reports">View business reports</button><button data-fdexport="1">Export member CSV</button></div></div>
+      <div class="two"><div class="fdsection"><h3>Today's priorities</h3>${soon.slice(0,4).map(m=>row(m.name,`Expires ${m.end}`,actionWA(m,'renew'),['Renewal','yellow'])).join('')||'<div class="fdempty">No renewal actions today.</div>'}</div><div class="fdsection"><h3>Pending fees</h3>${due.sort((x,y)=>y.due-x.due).slice(0,4).map(m=>row(m.name,`Due ${rs(m.due)}`,actionWA(m,'fee'),['Pending','red'])).join('')||'<div class="fdempty">All fees are clear.</div>'}</div></div>
+      <div class="fdsection"><h3>Revenue — last 6 months</h3>${revenueChart()}</div>
+      ${birthdays.length?`<div class="fdsection"><h3>Birthday wishes</h3>${birthdays.map(m=>row(m.name,'Birthday today',actionWA(m,'birthday','Wish'),['Today','green'])).join('')}</div>`:''}
+    </div>`;
+  };
+  const revenueChart=()=>{
+    const ms=months(), vals=ms.map(k=>money(D.pay.filter(x=>String(x.d||'').slice(0,7)===k))), max=Math.max(...vals,1), W=600,H=180,pad=30;
+    const pts=vals.map((v,i)=>`${pad+i*((W-pad*2)/(vals.length-1))},${H-pad-(v/max)*(H-pad*2)}`).join(' ');
+    return `<svg class="fdchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="#4ade80" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${vals.map((v,i)=>{const x=pad+i*((W-pad*2)/(vals.length-1)),y=H-pad-(v/max)*(H-pad*2);return `<circle cx="${x}" cy="${y}" r="5" fill="#22c55e"/>`;}).join('')}${ms.map((k,i)=>`<text x="${pad+i*((W-pad*2)/(ms.length-1))}" y="174" fill="#7c8b99" font-size="11" text-anchor="middle">${k.slice(5)}</text>`).join('')}</svg>`;
+  };
+  const automation=()=>{
+    const a=getA(), now=today(), soon=D.m.filter(m=>m.end>=now&&m.end<=day(a.expiryDays)), expired=D.m.filter(m=>m.end<now), due=D.m.filter(m=>+m.due>0), absent=D.m.filter(m=>m.last<day(a.absentDays)), birthdays=D.m.filter(m=>m.dob&&m.dob.slice(5)===now.slice(5)), follow=D.enq.filter(x=>x.date&&x.date<=now&&!x.joined);
+    return `<div id="fdv4"><div class="fdgrid">${stat('Renewals due',soon.length,'fdyellow')}${stat('Expired',expired.length,'fdred')}${stat('Absent',absent.length,'fdblue')}${stat('Follow-ups',follow.length,'fdpurple')}</div>
+      <div class="fdsection"><h3>Automation settings</h3><div class="fdrow"><div class="left"><b>Expiry reminder window</b><small>Members are shown in the renewal queue this many days before expiry.</small></div><input id="fd-expiry" type="number" min="1" max="60" value="${a.expiryDays}" style="max-width:100px"></div>
+      <div class="fdrow"><div class="left"><b>Absent member threshold</b><small>Show members as inactive after this many days without check-in.</small></div><input id="fd-absent" type="number" min="3" max="90" value="${a.absentDays}" style="max-width:100px"></div>
+      <div class="fdrow"><div class="left"><b>WhatsApp reminder queue</b><small>Creates one-tap messages. It does not send messages without your action.</small></div><button data-fdtoggle="reminders">${a.reminders?'ON':'OFF'}</button></div>
+      <div class="fdrow"><div class="left"><b>Birthday queue</b><small>Shows today's birthday wishes.</small></div><button data-fdtoggle="birthday">${a.birthday?'ON':'OFF'}</button></div>
+      <div class="fdrow"><div class="left"><b>Follow-up queue</b><small>Shows enquiry follow-ups that are due.</small></div><button data-fdtoggle="followup">${a.followup?'ON':'OFF'}</button></div>
+      <div class="fdrow"><div class="left"><b>Daily summary</b><small>Shows the daily action summary whenever the owner opens FitDesk.</small></div><button data-fdtoggle="daily">${a.daily?'ON':'OFF'}</button></div></div>
+      <div class="fdsection"><h3>Renewal queue</h3>${expired.slice(0,20).map(m=>row(m.name,`Expired ${m.end}`,actionWA(m,'renew'),['Expired','red'])).join('')}${soon.slice(0,20).map(m=>row(m.name,`Expires ${m.end}`,actionWA(m,'renew'),['Due soon','yellow'])).join('')||expired.length?'':'<div class="fdempty">No renewals due.</div>'}</div>
+      <div class="two"><div class="fdsection"><h3>Absent members</h3>${absent.slice(0,15).map(m=>row(m.name,`Last visit ${m.last||'never'}`,actionWA(m,'absent','Message'),['Absent','blue'])).join('')||'<div class="fdempty">No absent members.</div>'}</div><div class="fdsection"><h3>Pending fees</h3>${due.slice(0,15).map(m=>row(m.name,`Due ${rs(m.due)}`,actionWA(m,'fee'),['Due','red'])).join('')||'<div class="fdempty">No pending fees.</div>'}</div></div>
+      <div class="fdsection"><h3>Enquiry follow-ups</h3>${follow.slice(0,15).map(x=>row(x.name,`Follow-up ${x.date}`,`<button data-fdenq="${D.enq.indexOf(x)}">Open</button>`,['Due','purple'])).join('')||'<div class="fdempty">No follow-ups due.</div>'}</div>
+      <div class="fdnotice"><strong>For true background auto-send</strong>FitDesk needs a WhatsApp Business Cloud API + secure backend. This version intentionally uses one-tap WhatsApp links so no customer credentials or API secrets are stored in the app.</div>
+    </div>`;
+  };
+  const reports=()=>{
+    const ms=months(), rows=ms.map(k=>{const inc=money(D.pay.filter(x=>String(x.d||'').slice(0,7)===k)),ex=money(D.exp.filter(x=>String(x.d||'').slice(0,7)===k));return {k,inc,ex,profit:inc-ex}}), totalI=money(D.pay), totalE=money(D.exp), due=D.m.reduce((s,m)=>s+(+m.due||0),0), visits=D.m.reduce((s,m)=>s+(m.visits||0),0), active=D.m.filter(m=>m.end>=today()).length;
+    const plans={};D.m.forEach(m=>plans[m.plan]=(plans[m.plan]||0)+1);const topPlan=Object.entries(plans).sort((a,b)=>b[1]-a[1])[0];
+    return `<div id="fdv4"><div class="fdgrid">${stat('All-time income',rs(totalI),'fdgreen')}${stat('All-time expenses',rs(totalE),'fdred')}${stat('Net profit',rs(totalI-totalE),'fdblue')}${stat('Total check-ins',visits,'fdpurple',`${active} active members`)}</div>
+      <div class="fdsection"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3>Monthly business report</h3><div class="fdactions"><button data-fdexport="1">Export CSV</button><button data-fdprint="1">Print report</button></div></div>${rows.map(r=>row(r.k,`Income ${rs(r.inc)} · Expense ${rs(r.ex)}`,`<b>${rs(r.profit)}</b>`,[r.profit>=0?'Profit':'Loss',r.profit>=0?'green':'red'])).join('')}</div>
+      <div class="two"><div class="fdsection"><h3>Membership mix</h3>${Object.entries(plans).map(([n,c])=>`<div class="fdrow"><div class="left"><b>${esc(n)}</b><small>${c} members</small></div><b>${D.m.length?Math.round(c/D.m.length*100):0}%</b></div>`).join('')||'<div class="fdempty">No members yet.</div>'}</div><div class="fdsection"><h3>Business snapshot</h3>${row('Pending fees',rs(due), '', ['Collect','yellow'])}${row('Active members',String(active),'', ['Live','green'])}${row('Top plan',topPlan?`${topPlan[0]} (${topPlan[1]})`:'-', '', '', ['Most used','blue'])}</div></div>
+    </div>`;
+  };
+  const exportCSV=()=>{
+    const head=['ID','Name','Phone','Plan','Start','Expiry','Due','Last Check-in','Visits','Batch'];
+    const lines=[head,...D.m.map(m=>[m.id,m.name,m.phone,m.plan,m.start||'',m.end,m.due,m.last,m.visits,m.batch])].map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(','));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'}));a.download=`fitdesk-members-${today()}.csv`;a.click();
+  };
+  const printReport=()=>{const w=window.open('','_blank');if(!w)return;const ms=months();w.document.write(`<html><head><title>FitDesk Report</title><style>body{font-family:Arial;padding:30px;color:#111}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left}.head{display:flex;justify-content:space-between}</style></head><body><div class="head"><div><h1>${esc(D.brand||'FitDesk')}</h1><p>Business report • ${today()}</p></div><div><b>Members:</b> ${D.m.length}<br><b>Pending:</b> ${rs(D.m.reduce((s,m)=>s+(+m.due||0),0))}</div></div><table><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Profit</th></tr>${ms.map(k=>{const i=money(D.pay.filter(x=>String(x.d||'').slice(0,7)===k)),e=money(D.exp.filter(x=>String(x.d||'').slice(0,7)===k));return `<tr><td>${k}</td><td>${rs(i)}</td><td>${rs(e)}</td><td>${rs(i-e)}</td></tr>`}).join('')}</table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+  const renderExtra=()=>{
+    if(!role)return;
+    const nav=$('nav');
+    if(role==='Owner'){
+      if(!nav.querySelector('[data-t="Automation"]')) nav.insertAdjacentHTML('beforeend',`<button data-t="Automation" ${tab==='Automation'?'aria-current="page"':''}>⚡ Automation</button><button data-t="Reports" ${tab==='Reports'?'aria-current="page"':''}>▥ Reports</button>`);
+    }
+    if(tab==='Automation'){$('view').innerHTML=automation();}
+    if(tab==='Reports'){$('view').innerHTML=reports();}
+    if(tab==='Home'){$('view').innerHTML=dashboard();}
+  };
+  draw=function(){const extra=tab==='Automation'||tab==='Reports';const keepTab=tab;if(extra)tab='Home';base();tab=keepTab;renderExtra();};
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.fdtoggle){const a=getA();a[b.dataset.fdtoggle]=!a[b.dataset.fdtoggle];setA(a);draw();return}
+    if(b.dataset.fdtab){tab=b.dataset.fdtab;draw();return}
+    if(b.dataset.fdexport){exportCSV();return}
+    if(b.dataset.fdprint){printReport();return}
+    if(b.dataset.fdwa){const m=D.m.find(x=>String(x.id)===String(b.dataset.fdwa));if(m)openWA(m,b.dataset.fdtype);return}
+    if(b.dataset.fdenq){const x=D.enq[+b.dataset.fdenq];if(x){tab='Enquiry';draw();setTimeout(()=>{const q=$('q');if(q){q.value=x.name;q.dispatchEvent(new Event('input'))}},30)}return}
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.id==='fd-expiry'||e.target.id==='fd-absent'){const a=getA();if(e.target.id==='fd-expiry')a.expiryDays=Math.max(1,Math.min(60,+e.target.value||7));else a.absentDays=Math.max(3,Math.min(90,+e.target.value||10));setA(a);draw();}
+  });
+  setTimeout(()=>{try{const a=getA();if(role==='Owner'&&a.daily){const k='fitdesk_last_daily';if(localStorage.getItem(k)!==today()){localStorage.setItem(k,today());}}}catch(e){}},500);
+  draw();
 })();
 </script>
 </body>
