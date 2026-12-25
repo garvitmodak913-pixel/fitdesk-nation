@@ -309,6 +309,32 @@ body.login::before{content:"";position:fixed;inset:0;z-index:0;background:linear
 @media(max-width:650px){.fdgrid{grid-template-columns:1fr 1fr}.fdsection{padding:13px}.fdquick{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.fdgrid{grid-template-columns:1fr}.fdquick{grid-template-columns:1fr}}
 .fdadmin{display:grid;gap:14px}.fdadmin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fdadmin-plan{display:grid;grid-template-columns:1.2fr .7fr 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.fdadmin-plan input{min-width:0}.fdadmin-help{color:#8aa0b2;font-size:.85rem}.fdadmin-danger{border-color:#7f1d1d!important;background:#1c1114!important}@media(max-width:650px){.fdadmin-grid{grid-template-columns:1fr}.fdadmin-plan{grid-template-columns:1fr 1fr}.fdadmin-plan button{grid-column:1/-1}}
+
+/* FitDesk v8 final UI polish */
+:root{--bg:#07111d;--card:#0d1b2a;--card2:#102235;--ink:#e8f0f7;--muted:#91a4b7;--line:#20364b;--acc:#22c55e;--acc2:#16a34a;--warn:#f59e0b;--danger:#ef4444}
+body{background:radial-gradient(circle at 15% 0%,#123052 0,transparent 32%),radial-gradient(circle at 100% 15%,#073b2b 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:auto;padding:18px 16px 40px}
+body h1{margin:0 0 14px!important;padding:18px 20px!important;border-radius:20px!important;background:linear-gradient(135deg,#0c1c2d,#102a42 55%,#14532d)!important;border:1px solid #24425d!important;border-bottom:1px solid #24425d!important;box-shadow:0 12px 30px #0006!important;font-size:1.55rem!important;letter-spacing:.2px}
+#nav{position:static!important;width:auto!important;display:flex!important;flex-direction:row!important;align-items:center;gap:7px;background:#0b1724!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:8px!important;margin:0 0 14px!important;box-shadow:0 8px 24px #0004!important;overflow-x:auto!important;transform:none!important}
+#nav .dh{display:none!important}
+#nav .df{display:none!important}
+#nav>button{flex:0 0 auto!important;text-align:center!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:11px!important;color:#cbd8e5!important;background:transparent!important;font-weight:600!important;font-size:.9rem!important}
+#nav>button:hover{background:#162b40!important;color:#fff!important}
+#nav>button[aria-current]{background:linear-gradient(135deg,#22c55e,#16a34a)!important;color:#04130a!important;box-shadow:0 5px 14px #22c55e33!important}
+#nav button::before{margin-right:6px}
+#view{display:grid;gap:12px}
+.card{background:linear-gradient(180deg,#0f2030,#0c1927)!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:16px!important;margin:0!important;box-shadow:0 8px 24px #0003!important}
+.card h2,.card h3{margin-top:0}
+button,input,select,.row a{border-radius:11px!important;border:1px solid #294158!important;background:#0b1724!important;color:var(--ink)!important;min-height:40px}
+button{font-weight:600}
+button:hover,.row a:hover{border-color:#3c5e7c!important;transform:translateY(-1px)}
+form{gap:10px!important}
+label{color:#9eb0c2!important}
+input::placeholder{color:#6f8498}
+nav,form,.row{gap:8px}
+.warn{color:#fbbf24!important}
+#box{z-index:50!important}
+@media(max-width:700px){main{padding:10px 10px 30px}body h1{font-size:1.3rem!important;padding:15px 16px!important}#nav{margin-bottom:10px!important}#nav>button{font-size:.82rem!important;padding:9px 11px!important}.card{border-radius:15px!important;padding:13px!important}}
 </style>
 </head>
 <body>
@@ -359,6 +385,8 @@ function qr(text,label){const c=$('code');c.innerHTML='';try{new QRCode(c,{text,
 function home(){const t=day(),names=a=>a.map(m=>esc(m.name)).join(', ')||L('Koi nahi');
 return '<div class="tiles">'+[['Aaj aaye',D.m.filter(m=>m.last==t)],[T('Absent today','Aaj absent','आज अनुपस्थित'),D.m.filter(m=>m.last!=t)],['7 din mein expiry ya khatam',D.m.filter(m=>m.end<=day(7))],['Fees baaki',D.m.filter(m=>m.due>0)],['10+ din se gayab',D.m.filter(m=>m.last<day(-10))]].map(([h,a])=>`<div class="card"><strong>${a.length}</strong><b>${L(h)}</b><br><small class="${a.length?'u':''}">${names(a)}</small></div>`).join('')+'</div>'+card(`<b>${L('ID se check-in')}</b>`,'<input id="mid" placeholder="Member ID">'+btn('code',0,'Check-in'))+(role=='Owner'?card(`<b>${T('Gym name and logo','Gym ka naam aur logo','जिम का नाम और लोगो')}</b>`,`<input id="gn" value="${esc(D.brand)}" placeholder="Gym name">${[['ca','Address'],['cp','Phone'],['ct','Timings']].map(([k,l])=>`<input id="${k}" placeholder="${l}" value="${esc((D.info||{})[k])}">`).join('')}<input id="gl" type="file" accept="image/*"><input id="po" inputmode="numeric" placeholder="${T('New Owner PIN','Naya Owner PIN','नया मालिक PIN')}"><input id="ps" inputmode="numeric" placeholder="${T('New Staff PIN','Naya Staff PIN','नया स्टाफ PIN')}">`):'')+(role=='Owner'?card(`<b>${T('Report by date','Date wise report','तारीख़ से रिपोर्ट')}</b><div id="rep"></div>`,'<input id="r1" type="date"><input id="r2" type="date">')+card(`<b>${T('Backup and restore','Backup aur restore','बैकअप और रिस्टोर')}</b>`,`<button data-backup="1">Backup</button><input id="rs" type="file" accept=".json">`):'')}
 const save=()=>{try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(e){}draw()};
+(function(){const base=draw;draw=function(){base();if(!role||tab!='Home')return;const t=document.querySelector('.tiles');if(t&&!document.getElementById('fastcheckcard'))t.insertAdjacentHTML('afterend',`<div class="card" id="fastcheckcard"><b>⚡ ${T('Fast member check-in','Fast member check-in','फास्ट मेंबर चेक-इन')}</b><p><small>${T('Members can select their name on the gym phone. No ID needs to be told to the owner.','Gym phone par member apna naam select kar sakta hai. Owner ko ID batane ki zarurat nahi.','जिम फोन पर सदस्य अपना नाम चुन सकता है। मालिक को ID बताने की जरूरत नहीं।')}</small></p><button data-selfcheck="1">Open check-in</button></div>`)};draw()})();
+
 const F={
 Home:[],
 Members:[['name','Naam'],['phone','Phone (10 digit)','tel'],['plan','Plan',Object.keys(PLAN)],['paid','Abhi kitna diya (₹)','number'],['dob','Birthday','date'],['gender','Gender',['-','Male','Female','Other']],['address','Address'],['sos','Emergency phone','tel'],['height','Height (cm)','number'],['weight','Weight (kg)','number'],['batch','Batch',['Morning','Evening']],['note','Workout / diet note'],['photo','Photo','file']],
@@ -431,6 +459,18 @@ if(a=='pay'){const box=document.createElement('input');box.type='number';box.val
 if(a=='renew'){const[days,fee]=PLAN[r.plan];r.end=day(days,r.end>day()?r.end:day());r.due+=fee}
 if(a=='sell'&&+r.qty>0){r.qty--;income(r.name,r.amt)}
 save()};
+
+function openSelfCheck(){
+  const box=document.createElement('div'); box.id='selfcheck'; box.style.cssText='position:fixed;inset:0;z-index:90;background:#0a0f14f5;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px';
+  const list=D.m.map(m=>`<button data-scm="${esc(m.id)}" style="width:100%;text-align:left;margin:6px 0;padding:14px;border-radius:14px;background:#121a24;color:#fff;border:1px solid #263746"><b>${esc(m.name)}</b><small style="display:block;color:#8aa0b2">${esc(m.phone||'')} · ${esc(m.plan||'')}</small></button>`).join('')||'<p>No members yet.</p>';
+  box.innerHTML=`<div style="width:min(560px,100%);max-height:90vh;overflow:auto;background:#0f171f;border:1px solid #263746;border-radius:20px;padding:18px"><h2>${T('Member check-in','Member check-in','मेंबर चेक-इन')}</h2><p style="color:#8aa0b2">${T('Choose your name. No ID is needed.','Apna naam choose karo. ID ki zarurat nahi.','अपना नाम चुनें। ID की जरूरत नहीं।')}</p><input id="scq" placeholder="${T('Search name or phone','Naam ya phone search karo','नाम या फोन खोजें')}" style="width:100%;margin-bottom:8px"><div id="scl">${list}</div><button id="scx" style="margin-top:10px">${T('Close','Band','बंद')}</button></div>`;
+  document.body.append(box);
+  const render=()=>{const q=($('scq').value||'').toLowerCase();$('scl').innerHTML=D.m.filter(m=>`${m.name} ${m.phone||''}`.toLowerCase().includes(q)).map(m=>`<button data-scm="${esc(m.id)}" style="width:100%;text-align:left;margin:6px 0;padding:14px;border-radius:14px;background:#121a24;color:#fff;border:1px solid #263746"><b>${esc(m.name)}</b><small style="display:block;color:#8aa0b2">${esc(m.phone||'')} · ${esc(m.plan||'')}</small></button>`).join('')||'<p>No match.</p>'};
+  $('scq').oninput=render; $('scx').onclick=()=>box.remove();
+  box.onclick=e=>{const b=e.target.closest('[data-scm]');if(!b)return;const m=D.m.find(x=>String(x.id)===String(b.dataset.scm));if(!m)return;if(m.last!==day()){m.last=day();m.visits=(m.visits||0)+1;(m.att=m.att||[]).push(day());save()}box.remove();alert(T('Check-in recorded.','Check-in ho gaya.','चेक-इन हो गया।'))};
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.selfcheck)openSelfCheck();});
+
 let ti=0,tn=0;setInterval(()=>{const p=[T('Manage members with ease','Members sambhalna aasaan','सदस्य संभालना आसान'),T('Never miss a renewal','Koi renewal miss nahi','कोई रिन्यूअल न छूटे'),T('Track fees and attendance','Fees aur attendance ek jagah','फ़ीस और हाज़िरी एक जगह')];const s=p[ti%3];$('typed').textContent=s.slice(0,Math.min(++tn,s.length));if(tn>s.length+18){tn=0;ti++}},80);
 draw();
 </script>
@@ -439,15 +479,13 @@ draw();
 const base=draw,DEF=Object.entries(PLAN).map(([n,v])=>[n,...v]);
 const planList=F.Members.find(f=>f[0]=='plan')[2];
 const current=()=>D.plans&&D.plans.length?D.plans:DEF;
-const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+const bar=document.createElement('div');bar.id='bar';bar.style.display='none';document.body.append(bar);
 const keep=()=>{try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(e){}};
 draw=function(){
 Object.keys(PLAN).forEach(k=>delete PLAN[k]);current().forEach(([n,d,p])=>PLAN[n]=[d,p]);
 planList.length=0;planList.push(...Object.keys(PLAN));
 base();
-bar.innerHTML='';if(!role)return;
-const items=[['Home','🏠'],['Members','👥'],role=='Owner'?['Paisa','💰']:['Enquiry','📞']];
-bar.innerHTML=items.map(([t,i])=>`<button data-t="${t}" class="${t==tab?'on':''}"><i>${i}</i>${L(t)}</button>`).join('')+'<button data-menu="1"><i>☰</i>'+T('More','Aur','और')+'</button>';
+bar.innerHTML='';
 if(tab!='Home')return;
 const month=D.pay.filter(x=>x.d.slice(0,7)==day().slice(0,7)).reduce((s,x)=>s+x.amt,0);
 $('view').insertAdjacentHTML('afterbegin',`<div id="top"><small>${T('Welcome','Namaste','नमस्ते')} 👋</small><h2 class="u">${esc(D.brand||'FitDesk')}</h2><div><p><b>${D.m.length}</b>${T('Members','Members','सदस्य')}</p>${role=='Owner'?`<p><b>${rs(month)}</b>${T('This month','Is mahine','इस महीने')}</p>`:''}</div></div>`);
@@ -661,6 +699,8 @@ draw()})();
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-functions-compat.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
 (function(){
 const gate=document.createElement('div');gate.id='gate';
@@ -676,7 +716,7 @@ lockEl.innerHTML='<img src="logo-full.png" alt="FitDesk" style="width:200px"><h2
 lockEl.querySelectorAll('.pl').forEach(bt=>bt.onclick=()=>{const p=PLANS[+bt.dataset.i],a=p[2],area=document.getElementById('payarea');
 const wa='https://wa.me/916265995973?text='+encodeURIComponent('Hi, I paid Rs '+a+' for FitDesk '+p[0]+'. Email: '+u.email+' ID: '+uid+'. Screenshot/UTR attached.');
 const PAYUPI=(window.FD_BILLING&&window.FD_BILLING.upi)||SUBUPI; const upi=PAYUPI?'upi://pay?pa='+encodeURIComponent(PAYUPI)+'&pn=FitDesk&am='+a+'&cu=INR&tn='+encodeURIComponent('FitDesk '+p[0]):'';
-area.innerHTML=PAYUPI?'<div id="qrb"></div><a class="gopay" href="'+upi+'">Pay \u20b9'+a+' with UPI app</a><small>UPI: '+PAYUPI+'</small><a class="gopay2" target="_blank" rel="noopener" href="'+wa+'">I have paid. Send proof</a>':'<p>Payment details jald add honge. Plan ke liye WhatsApp karo.</p><a class="gopay" target="_blank" rel="noopener" href="'+wa.replace('I paid','I want')+'">WhatsApp</a>';
+area.innerHTML='<button class="gopay" data-online-plan="'+(+bt.dataset.i)+'">Pay ₹'+a+' online</button>'+(PAYUPI?'<div id="qrb"></div><a class="gopay2" href="'+upi+'">Pay ₹'+a+' with UPI app</a><small>UPI: '+PAYUPI+'</small>':'')+'<a class="gopay2" target="_blank" rel="noopener" href="'+wa+'">Need help / send proof</a>';if(PAYUPI)try{new QRCode(document.getElementById('qrb'),{text:upi,width:180,height:180})}catch(e){};const ob=document.querySelector('[data-online-plan]');if(ob)ob.onclick=()=>startRazorpayCheckout(+ob.dataset.onlinePlan);
 if(PAYUPI)try{new QRCode(document.getElementById('qrb'),{text:upi,width:180,height:180})}catch(e){}});
 document.getElementById('lkb').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='fitdesk-backup-'+day()+'.json';a.click()};
 const x=document.getElementById('lkx'),c=document.getElementById('lkc');
@@ -687,10 +727,21 @@ const msg=t=>{document.getElementById('gmsg').textContent=t};
 const gin=document.getElementById('gin'),gret=document.getElementById('gret');
 if(!window.firebase){msg('Internet check karo aur page reload karo.');return}
 firebase.initializeApp({apiKey:"AIzaSyCyjNHhzlbu8b7lmbqxx1BHRawBpMP2RLI",authDomain:"fitdesknation-2ab01.firebaseapp.com",projectId:"fitdesknation-2ab01",appId:"1:996529626613:web:0afc80a598885abded14bc"});
-const auth=firebase.auth(),db=firebase.firestore();db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+const auth=firebase.auth(),db=firebase.firestore();const fns=firebase.functions();window.rzReady=true;db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
 let billingReady=false;
 async function loadBillingSettings(){try{const z=await db.collection('settings').doc('billing').get();if(z.exists){const x=z.data()||{};if(Array.isArray(x.plans)&&x.plans.length)PLANS=x.plans.map(p=>[String(p[0]||'Plan'),Math.max(1,+p[1]||1),Math.max(0,+p[2]||0)]);window.FD_BILLING={plans:PLANS.slice(),upi:String(x.upi||SUBUPI||'').trim()};}else window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};billingReady=true;}catch(e){window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};billingReady=false;}}
 async function saveBillingSettings(){if(!window.fdIsDev)throw new Error('Admin only');const plans=[...PLANS];await db.collection('settings').doc('billing').set({plans,upi:window.FD_BILLING?.upi||SUBUPI,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true});window.FD_BILLING={plans:plans.slice(),upi:window.FD_BILLING?.upi||SUBUPI};}
+
+async function startRazorpayCheckout(planIndex){
+  if(!window.rzReady||!window.Razorpay){alert('Online payment setup abhi enabled nahi hai. Admin se contact karo.');return;}
+  const p=PLANS[planIndex]||PLANS[0];
+  try{
+    const fn=firebase.functions().httpsCallable('createRazorpayOrder');
+    const r=await fn({planName:p[0]}); const o=r.data||{};
+    const rz=new Razorpay({key:o.keyId,amount:o.amount,currency:'INR',name:'FitDesk',description:`FitDesk ${p[0]}`,order_id:o.orderId,prefill:{email:auth.currentUser?.email||''},theme:{color:'#22c55e'},handler:()=>{alert('Payment received. FitDesk activation will update automatically.');setTimeout(()=>location.reload(),3000)}}); rz.open();
+  }catch(e){alert('Payment start failed: '+(e.message||e.code||'Try again'));}
+}
+
 const store=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 let ref,uid,last='',ready=false,dirty=false,stop,prevN=0,lastUpd=0;const CH=250000;
@@ -701,7 +752,7 @@ async function saveCloud(j){
 const n=Math.max(1,Math.ceil(j.length/CH)),b=db.batch(),pc=ref.collection('parts'),t=Date.now();
 for(let i=0;i<n;i++)b.set(pc.doc('p'+i),{d:j.slice(i*CH,(i+1)*CH)});
 for(let i=n;i<prevN;i++)b.delete(pc.doc('p'+i));
-b.set(ref,{v:2,n,updated:t});lastUpd=t;prevN=n;await b.commit()}
+b.set(ref,{v:2,n,updated:t,email:auth.currentUser?.email||'',brand:D.brand||'FitDesk',phone:D.info?.cp||'',info:{...(D.info||{})}});lastUpd=t;prevN=n;await b.commit()}
 function push(){
 D.uid=uid;const j=JSON.stringify(D);last=j;dirty=true;store('fd_dirty',uid);store('fitdesk',j);
 if(j.length>6000000)alert('Data bahut bada ho gaya hai. Backup lo aur purane photos hatao.');
@@ -824,10 +875,15 @@ const tm=setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
     const plans=PLANS.map((p,i)=>`<div class="fdadmin-plan"><input data-apname="${i}" value="${esc(p[0])}" placeholder="Plan name"><input data-apmonths="${i}" type="number" min="1" value="${+p[1]||1}" placeholder="Months"><input data-apprice="${i}" type="number" min="0" value="${+p[2]||0}" placeholder="Price ₹"><button data-apdel="${i}">✕</button></div>`).join('');
     const payupi=esc((window.FD_BILLING&&window.FD_BILLING.upi)||SUBUPI||'');
     return `<div id="fdv4" class="fdadmin"><div class="fdsection"><h3>⚙ FitDesk Owner Admin</h3><p class="fdadmin-help">Yahan se FitDesk subscription ki pricing change karo. Ye gym ki membership fees se alag hai.</p><div id="fdplans">${plans}</div><div class="fdactions"><button data-apadd="1">+ Add plan</button><button data-apsave="1">Save pricing</button></div><div class="fdrow"><div class="left"><b>Payment UPI</b><small>Gym owners FitDesk subscription payment yahan bhejenge.</small></div><input id="fd-bill-upi" value="${payupi}" placeholder="yourupi@bank"></div></div>
-    <div class="fdsection"><h3>🔐 Activate a gym manually</h3><p class="fdadmin-help">UPI payment verify karne ke baad gym ka Firebase UID aur plan select karke access activate/extend karo.</p><div class="fdadmin-grid"><input id="fd-gym-uid" placeholder="Gym Firebase UID"><select id="fd-gym-plan">${PLANS.map((p,i)=>`<option value="${i}">${esc(p[0])} — ₹${(+p[2]||0).toLocaleString('en-IN')}</option>`).join('')}</select><input id="fd-gym-days" type="number" min="1" value="30" placeholder="Days"><button data-fdactivate="1">Activate / Extend</button></div><div class="fdactions"><button class="fdadmin-danger" data-fdsuspend="1">Suspend this UID</button></div><small class="fdadmin-help">Activation is manual in this free build. Secure automatic activation needs a payment-gateway webhook/backend.</small></div>
-    <div class="fdsection"><h3>Current pricing</h3>${PLANS.map(p=>row(esc(p[0]),`${p[1]} month(s)`,`₹${(+p[2]||0).toLocaleString('en-IN')}`,['FitDesk','green'])).join('')}</div></div>`;
+    <div class="fdsection"><h3>🔐 Activate a gym manually</h3><p class="fdadmin-help">UPI payment verify karne ke baad gym ka Firebase UID aur plan select karke access activate/extend karo.</p><div class="fdadmin-grid"><input id="fd-gym-uid" placeholder="Gym Firebase UID"><select id="fd-gym-plan">${PLANS.map((p,i)=>`<option value="${i}">${esc(p[0])} — ₹${(+p[2]||0).toLocaleString('en-IN')}</option>`).join('')}</select><input id="fd-gym-days" type="number" min="1" value="30" placeholder="Days"><button data-fdactivate="1">Activate / Extend</button></div><div class="fdactions"><button class="fdadmin-danger" data-fdsuspend="1">Suspend this UID</button></div><small class="fdadmin-help">Online payment + webhook activation can run through the included Firebase backend. WhatsApp auto-reminders require Meta WhatsApp Business credentials in backend secrets.</small></div>
+    <div class="fdsection"><h3>Automatic reminders</h3><p class="fdadmin-help">Backend scheduler can check renewals/expiry daily and send WhatsApp/SMS. API credentials stay server-side.</p><div class="fdrow"><div class="left"><b>Reminder windows</b><small>7 days, 3 days, 1 day before expiry; overdue follow-up after expiry.</small></div><span class="fdpill green">Backend-ready</span></div></div><div class="fdsection"><h3>Gym accounts</h3><div id="fd-gym-list"><div class="fdempty">Loading gyms…</div></div></div><div class="fdsection"><h3>Current pricing</h3>${PLANS.map(p=>row(esc(p[0]),`${p[1]} month(s)`,`₹${(+p[2]||0).toLocaleString('en-IN')}`,['FitDesk','green'])).join('')}</div></div>`;
   };
-  const renderExtra=()=>{
+  
+async function loadAdminGyms(){
+  const el=$('fd-gym-list'); if(!el||!window.fdIsDev)return;
+  try{const snap=await db.collection('gyms').get(); if(!snap.size){el.innerHTML='<div class="fdempty">No gym accounts yet.</div>';return;} const arr=[];snap.forEach(d=>{const x=d.data()||{};arr.push({id:d.id,brand:x.brand||x.info?.brand||'Gym',email:x.email||'-',updated:x.updated||0})}); el.innerHTML=arr.map(x=>`<div class="fdrow"><div class="left"><b>${esc(x.brand)}</b><small>${esc(x.email)} · ${esc(x.id)}</small></div><span class="fdpill blue">Account</span></div>`).join('');}catch(e){el.innerHTML='<div class="fdnotice">Gym list unavailable. Publish Firestore rules/backend first.</div>';}
+}
+const renderExtra=()=>{
     if(!role)return;
     const nav=$('nav');
     if(role==='Owner'){
@@ -835,7 +891,7 @@ const tm=setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
     }
     if(tab==='Automation'){$('view').innerHTML=automation();}
     if(tab==='Reports'){$('view').innerHTML=reports();}
-    if(tab==='Admin'&&window.fdIsDev){$('view').innerHTML=admin();}
+    if(tab==='Admin'&&window.fdIsDev){$('view').innerHTML=admin();loadAdminGyms();}
     if(tab==='Home'){$('view').innerHTML=dashboard();}
   };
   draw=function(){const extra=tab==='Automation'||tab==='Reports'||tab==='Admin';const keepTab=tab;if(extra)tab='Home';base();tab=keepTab;renderExtra();};
@@ -850,6 +906,7 @@ const tm=setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
     if(b.dataset.fdtab){tab=b.dataset.fdtab;draw();return}
     if(b.dataset.fdexport){exportCSV();return}
     if(b.dataset.fdprint){printReport();return}
+    if(b.dataset.onlinePlan!==undefined){startRazorpayCheckout(+b.dataset.onlinePlan);return;}
     if(b.dataset.fdwa){const m=D.m.find(x=>String(x.id)===String(b.dataset.fdwa));if(m)openWA(m,b.dataset.fdtype);return}
     if(b.dataset.fdenq){const x=D.enq[+b.dataset.fdenq];if(x){tab='Enquiry';draw();setTimeout(()=>{const q=$('q');if(q){q.value=x.name;q.dispatchEvent(new Event('input'))}},30)}return}
   });

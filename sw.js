@@ -1,4 +1,4 @@
-const C='fitdesk-v7',PRE=['./','index.html','manifest.json','icon-192.png','icon-512.png','logo-full.png','logo-mark.png','login.jpg','gym-dark.jpg','gym-bright.jpg','quote.jpg','privacy.html','terms.html','config.js','login.mp4'];
+const C='fitdesk-v8',PRE=['./','index.html','manifest.json','icon-192.png','icon-512.png','logo-full.png','logo-mark.png','login.jpg','gym-dark.jpg','gym-bright.jpg','quote.jpg','privacy.html','terms.html','config.js','login.mp4'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.allSettled(PRE.map(u=>c.add(u)))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

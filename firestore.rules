@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.email == 'garvitmodak913@gmail.com'; }
+    match /settings/{doc} {
+      allow read: if signedIn();
+      allow write: if admin();
+    }
+    match /billingEvents/{doc} {
+      allow read, write: if admin();
+    }
+    match /gyms/{uid} {
+      allow read, write: if signedIn() && (request.auth.uid == uid || admin());
+      match /parts/{part} {
+        allow read, write: if signedIn() && (request.auth.uid == uid || admin());
+      }
+      match /billing/{doc} {
+        allow read: if signedIn() && (request.auth.uid == uid || admin());
+        allow write: if admin();
+      }
+    }
+  }
+}
