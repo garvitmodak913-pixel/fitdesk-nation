@@ -1,15 +1,13 @@
-// FitDesk settings. Edit only the text between the quotes / numbers, then Commit.
+// FitDesk fallback settings. Normal pricing can be changed from the in-app Admin panel.
 window.FD_CONFIG = {
-  // 1) YOUR UPI ID (gym owners pay you here). Example: 'garvit@oksbi'
+  // Fallback UPI used until an Admin saves the live billing settings.
   upi: '',
-
-  // 2) PLANS: ['Name shown', months, price in rupees]
+  // Fallback plans; Admin can change these inside FitDesk.
   plans: [
     ['Monthly', 1, 499],
     ['6 Months', 6, 2499],
     ['Yearly', 12, 4999]
   ],
-
-  // 3) This Gmail never gets locked (your own account)
+  // Only this Gmail gets the in-app FitDesk Admin panel.
   devEmail: 'garvitmodak913@gmail.com'
 };

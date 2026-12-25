@@ -308,6 +308,7 @@ body.login::before{content:"";position:fixed;inset:0;z-index:0;background:linear
 .fdchart{width:100%;height:180px}.fdempty{text-align:center;color:#718096;padding:18px}.fdbar{height:9px;background:#0a0f14;border-radius:99px;overflow:hidden}.fdbar i{display:block;height:100%;border-radius:99px;background:#22c55e}.fdnav{display:grid!important;grid-template-columns:repeat(2,1fr);gap:6px!important;padding:8px!important}.fdnav button{font-size:.9rem!important}.fdquick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.fdquick button{text-align:left;padding:13px;background:#0f171f;border:1px solid #263746}.fdnotice{border:1px solid #3f3215;background:#201b0d;padding:12px;border-radius:14px;color:#fde68a}.fdnotice strong{display:block;color:#fff;margin-bottom:3px}
 @media(max-width:650px){.fdgrid{grid-template-columns:1fr 1fr}.fdsection{padding:13px}.fdquick{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.fdgrid{grid-template-columns:1fr}.fdquick{grid-template-columns:1fr}}
+.fdadmin{display:grid;gap:14px}.fdadmin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fdadmin-plan{display:grid;grid-template-columns:1.2fr .7fr 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.fdadmin-plan input{min-width:0}.fdadmin-help{color:#8aa0b2;font-size:.85rem}.fdadmin-danger{border-color:#7f1d1d!important;background:#1c1114!important}@media(max-width:650px){.fdadmin-grid{grid-template-columns:1fr}.fdadmin-plan{grid-template-columns:1fr 1fr}.fdadmin-plan button{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -387,7 +388,7 @@ D.m.forEach((m,n)=>m.id||(m.id=100+D.m.length-n));
 $('foot').textContent=T('Data syncs to your account. Take regular backups.','Data aapke account mein sync hota hai. Backup lete raho.');$('close').textContent=T('Close','Band karo');
 if(!role){$('nav').innerHTML='';$('area').innerHTML=langBtn();$('view').innerHTML=card('<b>Login</b>'+(D.pins?'':'<br><small>Demo PIN: Owner 1111, Staff 2222</small>'),'<input id="pin" type="password" inputmode="numeric" placeholder="PIN"><button data-eye="1" aria-label="Show PIN">👁</button><button data-login="1">Login</button>');return}
 const mark=on=>on?'aria-current="page"':'';
-$('area').innerHTML=`<button data-menu="1">☰ ${L(tab)}</button>`+langBtn()+'<button data-out="1">Logout</button>';
+$('area').innerHTML=`<button data-menu="1">☰ ${L(tab)}</button>`+langBtn()+(window.fdIsDev?'<button data-t="Admin" '+mark(tab=='Admin')+'>⚙ Admin</button>':'')+'<button data-out="1">Logout</button>';
 $('nav').innerHTML=(role=='Owner'?['Home','Members','Paisa','Team','Enquiry','Stock']:['Home','Members','Enquiry']).map(t=>`<button data-t="${t}" ${mark(t==tab)}>${L(t)}</button>`).join('');
 let top='';
 const month=a=>a.filter(x=>x.d.slice(0,7)==day().slice(0,7)).reduce((s,x)=>s+x.amt,0);
@@ -525,7 +526,7 @@ if(tab!='Home')return;
 const due=D.m.filter(m=>m.end<=day(7)).sort((a,b)=>a.end<b.end?-1:1);
 $('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Renewals due (7 days)','Renewal due (7 din)','रिन्यूअल बाकी (7 दिन)')}</b>${due.map(m=>`<div class="plan"><span class="u">${esc(m.name)}<small>${m.end}</small></span><a target="_blank" rel="noopener" href="${W(m.phone,T('Hi '+m.name+', your gym membership ends on '+m.end+'. Please renew.','Hi '+m.name+', aapki gym membership '+m.end+' ko khatam ho rahi hai. Renew kara lijiye.'))}">WhatsApp</a></div>`).join('')||'<small>-</small>'}</div>`);
 const sup=[SUP.wa&&`<a target="_blank" rel="noopener" href="https://wa.me/${SUP.wa}">WhatsApp</a>`,SUP.phone&&`<a href="tel:${SUP.phone}">Call</a>`,SUP.email&&`<a href="mailto:${SUP.email}">Email</a>`].filter(Boolean).join('');
-$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Help and Support','Help aur Support','सहायता')}</b>${SUP.time?`<small>${SUP.time}</small>`:''}${sup?`<div class="row">${sup}</div>`:''}<details><summary>FAQ</summary><p>${T('Forgot PIN: tap "Forgot PIN" on the login screen and verify with Google.','PIN bhool gaye: login screen pe "Forgot PIN" dabao aur Google se verify karo.','PIN भूल गए: लॉगिन पर "Forgot PIN" दबाएँ और Google से सत्यापित करें।')}</p><p>${T('Data is saved to your Gmail account and syncs on all your devices.','Data aapki Gmail ke account mein save hota hai aur sab device pe sync hota hai.','डेटा आपके Gmail खाते में सेव होता है और सब डिवाइस पर सिंक होता है।')}</p><p>${T('Take a backup from Home, Backup.','Backup ke liye Home mein Backup dabao.','बैकअप के लिए होम में Backup दबाएँ।')}</p></details><small>FitDesk v4.0</small></div>`)};
+$('view').insertAdjacentHTML('beforeend',`<div class="card"><b>${T('Help and Support','Help aur Support','सहायता')}</b>${SUP.time?`<small>${SUP.time}</small>`:''}${sup?`<div class="row">${sup}</div>`:''}<details><summary>FAQ</summary><p>${T('Forgot PIN: tap "Forgot PIN" on the login screen and verify with Google.','PIN bhool gaye: login screen pe "Forgot PIN" dabao aur Google se verify karo.','PIN भूल गए: लॉगिन पर "Forgot PIN" दबाएँ और Google से सत्यापित करें।')}</p><p>${T('Data is saved to your Gmail account and syncs on all your devices.','Data aapki Gmail ke account mein save hota hai aur sab device pe sync hota hai.','डेटा आपके Gmail खाते में सेव होता है और सब डिवाइस पर सिंक होता है।')}</p><p>${T('Take a backup from Home, Backup.','Backup ke liye Home mein Backup dabao.','बैकअप के लिए होम में Backup दबाएँ।')}</p></details><small>FitDesk v5.0</small></div>`)};
 document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.forgot){try{await firebase.auth().currentUser.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider());
 b.outerHTML=`<div class="card"><input id="rp" inputmode="numeric" placeholder="${T('New Owner PIN (4-6 digits)','Naya Owner PIN (4-6 number)','नया मालिक PIN (4-6 अंक)')}"><button data-setpin="1">OK</button></div>`}catch(x){b.textContent=T('Verification failed','Verify nahi hua','सत्यापन असफल')}return}
@@ -550,7 +551,7 @@ base();
 const nav=$('nav');
 if(!role||!nav.children.length)return;
 nav.insertAdjacentHTML('afterbegin',`<div class="dh">${D.logo?`<img src="${D.logo}" alt="">`:'<img class="mk" src="logo-mark.png" alt="">'}<b class="u">${esc(D.brand||'FitDesk')}</b><small>${role=='Owner'?T('Owner','Owner','मालिक'):T('Staff','Staff','स्टाफ')}</small></div>`);
-nav.insertAdjacentHTML('beforeend',`<div class="df"><button data-sup="1">\ud83d\udcac ${T('Help and Support','Help aur Support','सहायता')}</button><button data-out="1">\ud83d\udeaa Logout</button><small>FitDesk v4.0</small></div>`);
+nav.insertAdjacentHTML('beforeend',`<div class="df"><button data-sup="1">\ud83d\udcac ${T('Help and Support','Help aur Support','सहायता')}</button><button data-out="1">\ud83d\udeaa Logout</button><small>FitDesk v5.0</small></div>`);
 };
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.dataset.sup)return;
 tab='Home';document.body.classList.remove('menu');draw();const c=document.querySelectorAll('#view .card');if(c.length)c[c.length-1].scrollIntoView({behavior:'smooth'})});
@@ -667,15 +668,16 @@ gate.style.cssText='position:fixed;inset:0;z-index:50;background:#0a0f14;color:#
 gate.innerHTML='<video class="gv" autoplay muted loop playsinline preload="auto" poster="login.jpg" src="login.mp4"></video><div class="gshade"></div><div class="gl"><img class="glogo" src="logo-full.png" alt="FitDesk"><p class="gtag">Run your gym smarter</p><div class="gchips"><span>👥 Members</span><span>💰 Fees</span><span>✅ Attendance</span><span>📲 WhatsApp</span><span>📊 Reports</span></div><p id="gmsg">Loading...</p><button id="gin" hidden><b>G</b> Continue with Google</button><button id="gret" hidden>Logout</button><small>Secure Google login. By continuing you agree to our <a href="terms.html" style="color:#4ade80">Terms</a> and <a href="privacy.html" style="color:#4ade80">Privacy Policy</a>.</small></div>';
 document.body.append(gate);
 const lockEl=document.createElement('div');lockEl.id='lock';document.body.append(lockEl);
-const C=window.FD_CONFIG||{},DEV=C.devEmail||'garvitmodak913@gmail.com',SUBUPI=(C.upi||'').trim(),PLANS=(C.plans&&C.plans.length?C.plans:[['Monthly',1,499],['6 Months',6,2499],['Yearly',12,4999]]);
+const C=window.FD_CONFIG||{},DEV=C.devEmail||'garvitmodak913@gmail.com',SUBUPI=(C.upi||'').trim(); let PLANS=(C.plans&&C.plans.length?C.plans:[['Monthly',1,499],['6 Months',6,2499],['Yearly',12,4999]]); window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};
 function showPay(close){const u=auth.currentUser;
+PLANS=(window.FD_BILLING&&Array.isArray(window.FD_BILLING.plans)&&window.FD_BILLING.plans.length?window.FD_BILLING.plans:PLANS);
 lockEl.style.display='flex';
 lockEl.innerHTML='<img src="logo-full.png" alt="FitDesk" style="width:200px"><h2>'+(close?'Renew FitDesk':'Activate FitDesk')+'</h2><p>Choose a plan. Your data stays safe.</p><div class="plans">'+PLANS.map((p,i)=>'<button class="pl" data-i="'+i+'">'+p[0]+'<b>\u20b9'+p[2]+'</b></button>').join('')+'</div><div id="payarea"></div><div class="lkr"><a target="_blank" rel="noopener" href="https://wa.me/916265995973?text='+encodeURIComponent('Hi, I need help with FitDesk. Email: '+u.email+' ID: '+uid)+'">WhatsApp</a><a href="tel:+916265995973">Call</a></div><button id="lkb">Download my data</button>'+(close?'<button id="lkc">Close</button>':'<button id="lkx">Logout</button>')+'<small>ID: '+uid+'</small>';
 lockEl.querySelectorAll('.pl').forEach(bt=>bt.onclick=()=>{const p=PLANS[+bt.dataset.i],a=p[2],area=document.getElementById('payarea');
 const wa='https://wa.me/916265995973?text='+encodeURIComponent('Hi, I paid Rs '+a+' for FitDesk '+p[0]+'. Email: '+u.email+' ID: '+uid+'. Screenshot/UTR attached.');
-const upi=SUBUPI?'upi://pay?pa='+encodeURIComponent(SUBUPI)+'&pn=FitDesk&am='+a+'&cu=INR&tn='+encodeURIComponent('FitDesk '+p[0]):'';
-area.innerHTML=SUBUPI?'<div id="qrb"></div><a class="gopay" href="'+upi+'">Pay \u20b9'+a+' with UPI app</a><small>UPI: '+SUBUPI+'</small><a class="gopay2" target="_blank" rel="noopener" href="'+wa+'">I have paid. Send proof</a>':'<p>Payment details jald add honge. Plan ke liye WhatsApp karo.</p><a class="gopay" target="_blank" rel="noopener" href="'+wa.replace('I paid','I want')+'">WhatsApp</a>';
-if(SUBUPI)try{new QRCode(document.getElementById('qrb'),{text:upi,width:180,height:180})}catch(e){}});
+const PAYUPI=(window.FD_BILLING&&window.FD_BILLING.upi)||SUBUPI; const upi=PAYUPI?'upi://pay?pa='+encodeURIComponent(PAYUPI)+'&pn=FitDesk&am='+a+'&cu=INR&tn='+encodeURIComponent('FitDesk '+p[0]):'';
+area.innerHTML=PAYUPI?'<div id="qrb"></div><a class="gopay" href="'+upi+'">Pay \u20b9'+a+' with UPI app</a><small>UPI: '+PAYUPI+'</small><a class="gopay2" target="_blank" rel="noopener" href="'+wa+'">I have paid. Send proof</a>':'<p>Payment details jald add honge. Plan ke liye WhatsApp karo.</p><a class="gopay" target="_blank" rel="noopener" href="'+wa.replace('I paid','I want')+'">WhatsApp</a>';
+if(PAYUPI)try{new QRCode(document.getElementById('qrb'),{text:upi,width:180,height:180})}catch(e){}});
 document.getElementById('lkb').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download='fitdesk-backup-'+day()+'.json';a.click()};
 const x=document.getElementById('lkx'),c=document.getElementById('lkc');
 if(x)x.onclick=()=>auth.signOut().then(()=>{store('fitdesk',null);location.reload()});
@@ -686,6 +688,9 @@ const gin=document.getElementById('gin'),gret=document.getElementById('gret');
 if(!window.firebase){msg('Internet check karo aur page reload karo.');return}
 firebase.initializeApp({apiKey:"AIzaSyCyjNHhzlbu8b7lmbqxx1BHRawBpMP2RLI",authDomain:"fitdesknation-2ab01.firebaseapp.com",projectId:"fitdesknation-2ab01",appId:"1:996529626613:web:0afc80a598885abded14bc"});
 const auth=firebase.auth(),db=firebase.firestore();db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
+let billingReady=false;
+async function loadBillingSettings(){try{const z=await db.collection('settings').doc('billing').get();if(z.exists){const x=z.data()||{};if(Array.isArray(x.plans)&&x.plans.length)PLANS=x.plans.map(p=>[String(p[0]||'Plan'),Math.max(1,+p[1]||1),Math.max(0,+p[2]||0)]);window.FD_BILLING={plans:PLANS.slice(),upi:String(x.upi||SUBUPI||'').trim()};}else window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};billingReady=true;}catch(e){window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};billingReady=false;}}
+async function saveBillingSettings(){if(!window.fdIsDev)throw new Error('Admin only');const plans=[...PLANS];await db.collection('settings').doc('billing').set({plans,upi:window.FD_BILLING?.upi||SUBUPI,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true});window.FD_BILLING={plans:plans.slice(),upi:window.FD_BILLING?.upi||SUBUPI};}
 const store=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const read=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 let ref,uid,last='',ready=false,dirty=false,stop,prevN=0,lastUpd=0;const CH=250000;
@@ -709,11 +714,12 @@ if(del){const q=await ref.collection('parts').get(),bb=db.batch();q.forEach(x=>b
 else{D={m:[],pay:[],exp:[],staff:[],enq:[],stock:[],ord:[],uid};await saveCloud(JSON.stringify(D));store('fitdesk',JSON.stringify(D));store('fd_dirty',null)}
 }catch(e){return e.code||'error'}location.reload()};
 gret.onclick=()=>auth.signOut().then(()=>location.reload());
-auth.onAuthStateChanged(u=>{
+auth.onAuthStateChanged(async u=>{
 if(stop)stop();
 if(!u){ready=false;gate.style.display='flex';msg('Apne gym ki Gmail se login karo.');gin.hidden=false;return}
 gin.hidden=true;gret.hidden=false;msg('Data load ho raha hai...');
-uid=u.uid;ref=db.collection('gyms').doc(uid);
+uid=u.uid;ref=db.collection('gyms').doc(uid); window.fdIsDev=(u.email||'').toLowerCase()==DEV.toLowerCase();
+await loadBillingSettings();
 const bill=s=>{const d=s&&s.exists?s.data():null,pu=d&&d.paidUntil;let paid=pu?(pu.toMillis?pu.toMillis():new Date(pu).getTime()):0;
 if(s)store('fd_paid_'+uid,String(paid||0));else paid=+read('fd_paid_'+uid)||0;
 const dev=u.email==DEV,until=dev?9e15:(paid||0),on=Date.now()<until;
@@ -813,6 +819,14 @@ const tm=setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv;charset=utf-8'}));a.download=`fitdesk-members-${today()}.csv`;a.click();
   };
   const printReport=()=>{const w=window.open('','_blank');if(!w)return;const ms=months();w.document.write(`<html><head><title>FitDesk Report</title><style>body{font-family:Arial;padding:30px;color:#111}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;text-align:left}.head{display:flex;justify-content:space-between}</style></head><body><div class="head"><div><h1>${esc(D.brand||'FitDesk')}</h1><p>Business report • ${today()}</p></div><div><b>Members:</b> ${D.m.length}<br><b>Pending:</b> ${rs(D.m.reduce((s,m)=>s+(+m.due||0),0))}</div></div><table><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Profit</th></tr>${ms.map(k=>{const i=money(D.pay.filter(x=>String(x.d||'').slice(0,7)===k)),e=money(D.exp.filter(x=>String(x.d||'').slice(0,7)===k));return `<tr><td>${k}</td><td>${rs(i)}</td><td>${rs(e)}</td><td>${rs(i-e)}</td></tr>`}).join('')}</table><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()};
+  const admin=()=>{
+    if(!window.fdIsDev)return '<div class="fdnotice">Admin access required.</div>';
+    const plans=PLANS.map((p,i)=>`<div class="fdadmin-plan"><input data-apname="${i}" value="${esc(p[0])}" placeholder="Plan name"><input data-apmonths="${i}" type="number" min="1" value="${+p[1]||1}" placeholder="Months"><input data-apprice="${i}" type="number" min="0" value="${+p[2]||0}" placeholder="Price ₹"><button data-apdel="${i}">✕</button></div>`).join('');
+    const payupi=esc((window.FD_BILLING&&window.FD_BILLING.upi)||SUBUPI||'');
+    return `<div id="fdv4" class="fdadmin"><div class="fdsection"><h3>⚙ FitDesk Owner Admin</h3><p class="fdadmin-help">Yahan se FitDesk subscription ki pricing change karo. Ye gym ki membership fees se alag hai.</p><div id="fdplans">${plans}</div><div class="fdactions"><button data-apadd="1">+ Add plan</button><button data-apsave="1">Save pricing</button></div><div class="fdrow"><div class="left"><b>Payment UPI</b><small>Gym owners FitDesk subscription payment yahan bhejenge.</small></div><input id="fd-bill-upi" value="${payupi}" placeholder="yourupi@bank"></div></div>
+    <div class="fdsection"><h3>🔐 Activate a gym manually</h3><p class="fdadmin-help">UPI payment verify karne ke baad gym ka Firebase UID aur plan select karke access activate/extend karo.</p><div class="fdadmin-grid"><input id="fd-gym-uid" placeholder="Gym Firebase UID"><select id="fd-gym-plan">${PLANS.map((p,i)=>`<option value="${i}">${esc(p[0])} — ₹${(+p[2]||0).toLocaleString('en-IN')}</option>`).join('')}</select><input id="fd-gym-days" type="number" min="1" value="30" placeholder="Days"><button data-fdactivate="1">Activate / Extend</button></div><div class="fdactions"><button class="fdadmin-danger" data-fdsuspend="1">Suspend this UID</button></div><small class="fdadmin-help">Activation is manual in this free build. Secure automatic activation needs a payment-gateway webhook/backend.</small></div>
+    <div class="fdsection"><h3>Current pricing</h3>${PLANS.map(p=>row(esc(p[0]),`${p[1]} month(s)`,`₹${(+p[2]||0).toLocaleString('en-IN')}`,['FitDesk','green'])).join('')}</div></div>`;
+  };
   const renderExtra=()=>{
     if(!role)return;
     const nav=$('nav');
@@ -821,12 +835,18 @@ const tm=setInterval(()=>{if(ready&&JSON.stringify(D)!==last)push()},1500);
     }
     if(tab==='Automation'){$('view').innerHTML=automation();}
     if(tab==='Reports'){$('view').innerHTML=reports();}
+    if(tab==='Admin'&&window.fdIsDev){$('view').innerHTML=admin();}
     if(tab==='Home'){$('view').innerHTML=dashboard();}
   };
-  draw=function(){const extra=tab==='Automation'||tab==='Reports';const keepTab=tab;if(extra)tab='Home';base();tab=keepTab;renderExtra();};
+  draw=function(){const extra=tab==='Automation'||tab==='Reports'||tab==='Admin';const keepTab=tab;if(extra)tab='Home';base();tab=keepTab;renderExtra();};
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;
     if(b.dataset.fdtoggle){const a=getA();a[b.dataset.fdtoggle]=!a[b.dataset.fdtoggle];setA(a);draw();return}
+    if(b.dataset.apadd){PLANS.push(['New plan',1,0]);window.FD_BILLING={...(window.FD_BILLING||{}),plans:PLANS.slice()};draw();return;}
+    if(b.dataset.apdel!==undefined){if(PLANS.length<=1){alert('At least one plan chahiye');return}PLANS.splice(+b.dataset.apdel,1);draw();return;}
+    if(b.dataset.apsave){const rows=[...document.querySelectorAll('#fdplans .fdadmin-plan')];PLANS=rows.map((r,i)=>[r.querySelector('[data-apname]').value.trim()||`Plan ${i+1}`,Math.max(1,+r.querySelector('[data-apmonths]').value||1),Math.max(0,+r.querySelector('[data-apprice]').value||0)]);window.FD_BILLING={plans:PLANS.slice(),upi:document.getElementById('fd-bill-upi')?.value.trim()||''};saveBillingSettings().then(()=>{alert('Pricing saved');draw()}).catch(e=>alert('Save failed: '+(e.code||e.message)));return;}
+    if(b.dataset.fdactivate){const id=document.getElementById('fd-gym-uid')?.value.trim(),i=+(document.getElementById('fd-gym-plan')?.value||0),days=Math.max(1,+(document.getElementById('fd-gym-days')?.value||30));if(!id){alert('Gym UID daalo');return}const p=PLANS[i]||PLANS[0],until=Date.now()+days*864e5;db.collection('gyms').doc(id).collection('billing').doc('plan').set({plan:p[0],amount:+p[2]||0,paidUntil:firebase.firestore.Timestamp.fromMillis(until),activatedAt:firebase.firestore.FieldValue.serverTimestamp(),activatedBy:auth.currentUser?.email||''},{merge:true}).then(()=>alert(`${p[0]} activated till ${new Date(until).toLocaleDateString('en-IN')}`)).catch(e=>alert('Activation failed: '+(e.code||e.message)));return;}
+    if(b.dataset.fdsuspend){const id=document.getElementById('fd-gym-uid')?.value.trim();if(!id){alert('Gym UID daalo');return}db.collection('gyms').doc(id).collection('billing').doc('plan').set({paidUntil:firebase.firestore.Timestamp.fromMillis(Date.now()-864e5),suspended:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true}).then(()=>alert('Gym suspended')).catch(e=>alert('Suspend failed: '+(e.code||e.message)));return;}
     if(b.dataset.fdtab){tab=b.dataset.fdtab;draw();return}
     if(b.dataset.fdexport){exportCSV();return}
     if(b.dataset.fdprint){printReport();return}
