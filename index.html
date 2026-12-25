@@ -143,12 +143,6 @@ body details.card{border-left:6px solid #14b8a6}
 .login #hero{min-height:200px;border-radius:26px;box-shadow:0 14px 30px #0b1f3a40}
 .login #hero::before{content:"🏋️";font-size:3rem;margin-right:14px}
 
-body{padding-bottom:88px}
-#bar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:#0b1f3a;padding:8px;border-radius:24px;box-shadow:0 12px 30px #0b1f3a66;z-index:3;max-width:620px;margin:auto}
-#bar:empty{display:none}
-#bar button{flex:1;background:none;border:0;color:#94a3b8;font-size:.75rem;padding:6px}
-#bar i{display:block;font-style:normal;font-size:1.3rem}
-#bar .on{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff}
 #top{background:radial-gradient(circle at 90% 0,#2dd4bf,transparent 55%),linear-gradient(135deg,#0b1f3a,#14532d);color:#fff;border-radius:26px;padding:20px;box-shadow:0 14px 30px #0b1f3a55}
 #top h2{margin:2px 0 14px;font-size:1.7rem}
 #top div{display:flex;gap:10px}
@@ -169,8 +163,6 @@ body .tiles .card:nth-child(n){background:#121a24!important;color:#e8f0f5;min-he
 body .tiles .card:nth-child(n)::before{background:#0f2a1c;border-radius:12px;padding:6px 8px;font-size:1.3rem}
 body .tiles strong{color:#4ade80}
 body #nav{background:#0d141c}
-#bar{background:#121a24;border:1px solid #1f2b38}
-#bar .on{background:#22c55e;color:#04130a}
 #top{background:radial-gradient(circle at 90% 0,#22c55e55,transparent 55%),#0f1c14;border:1px solid #1f3a28;box-shadow:none}
 #top p{background:#0a0f14;border:1px solid #1f2b38}
 #top b{color:#4ade80}
@@ -200,7 +192,6 @@ em.ok{background:#14532d;color:#86efac}em.no{background:#4c1d1d;color:#fca5a5}
 main{min-height:100vh;display:flex;flex-direction:column}
 #view{flex:1;min-height:60vh;padding-bottom:20px}
 #ft{margin-top:auto}
-body{padding-bottom:110px}
 #nav{display:flex;flex-direction:column;background:linear-gradient(180deg,#0f1c14,#0a0f14 60%)!important;border-right:1px solid #1f2b38}
 #nav .dh{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 0 18px;margin-bottom:8px;border-bottom:1px solid #1f2b38}
 #nav .dh span{font-size:2.2rem;width:64px;height:64px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#16a34a,#4ade80)}
@@ -309,32 +300,6 @@ body.login::before{content:"";position:fixed;inset:0;z-index:0;background:linear
 @media(max-width:650px){.fdgrid{grid-template-columns:1fr 1fr}.fdsection{padding:13px}.fdquick{grid-template-columns:1fr 1fr}}
 @media(max-width:390px){.fdgrid{grid-template-columns:1fr}.fdquick{grid-template-columns:1fr}}
 .fdadmin{display:grid;gap:14px}.fdadmin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fdadmin-plan{display:grid;grid-template-columns:1.2fr .7fr 1fr auto;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.fdadmin-plan input{min-width:0}.fdadmin-help{color:#8aa0b2;font-size:.85rem}.fdadmin-danger{border-color:#7f1d1d!important;background:#1c1114!important}@media(max-width:650px){.fdadmin-grid{grid-template-columns:1fr}.fdadmin-plan{grid-template-columns:1fr 1fr}.fdadmin-plan button{grid-column:1/-1}}
-
-/* FitDesk v8 final UI polish */
-:root{--bg:#07111d;--card:#0d1b2a;--card2:#102235;--ink:#e8f0f7;--muted:#91a4b7;--line:#20364b;--acc:#22c55e;--acc2:#16a34a;--warn:#f59e0b;--danger:#ef4444}
-body{background:radial-gradient(circle at 15% 0%,#123052 0,transparent 32%),radial-gradient(circle at 100% 15%,#073b2b 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:1100px;margin:auto;padding:18px 16px 40px}
-body h1{margin:0 0 14px!important;padding:18px 20px!important;border-radius:20px!important;background:linear-gradient(135deg,#0c1c2d,#102a42 55%,#14532d)!important;border:1px solid #24425d!important;border-bottom:1px solid #24425d!important;box-shadow:0 12px 30px #0006!important;font-size:1.55rem!important;letter-spacing:.2px}
-#nav{position:static!important;width:auto!important;display:flex!important;flex-direction:row!important;align-items:center;gap:7px;background:#0b1724!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:8px!important;margin:0 0 14px!important;box-shadow:0 8px 24px #0004!important;overflow-x:auto!important;transform:none!important}
-#nav .dh{display:none!important}
-#nav .df{display:none!important}
-#nav>button{flex:0 0 auto!important;text-align:center!important;padding:10px 13px!important;border:1px solid transparent!important;border-radius:11px!important;color:#cbd8e5!important;background:transparent!important;font-weight:600!important;font-size:.9rem!important}
-#nav>button:hover{background:#162b40!important;color:#fff!important}
-#nav>button[aria-current]{background:linear-gradient(135deg,#22c55e,#16a34a)!important;color:#04130a!important;box-shadow:0 5px 14px #22c55e33!important}
-#nav button::before{margin-right:6px}
-#view{display:grid;gap:12px}
-.card{background:linear-gradient(180deg,#0f2030,#0c1927)!important;border:1px solid var(--line)!important;border-radius:18px!important;padding:16px!important;margin:0!important;box-shadow:0 8px 24px #0003!important}
-.card h2,.card h3{margin-top:0}
-button,input,select,.row a{border-radius:11px!important;border:1px solid #294158!important;background:#0b1724!important;color:var(--ink)!important;min-height:40px}
-button{font-weight:600}
-button:hover,.row a:hover{border-color:#3c5e7c!important;transform:translateY(-1px)}
-form{gap:10px!important}
-label{color:#9eb0c2!important}
-input::placeholder{color:#6f8498}
-nav,form,.row{gap:8px}
-.warn{color:#fbbf24!important}
-#box{z-index:50!important}
-@media(max-width:700px){main{padding:10px 10px 30px}body h1{font-size:1.3rem!important;padding:15px 16px!important}#nav{margin-bottom:10px!important}#nav>button{font-size:.82rem!important;padding:9px 11px!important}.card{border-radius:15px!important;padding:13px!important}}
 </style>
 </head>
 <body>
@@ -479,7 +444,6 @@ draw();
 const base=draw,DEF=Object.entries(PLAN).map(([n,v])=>[n,...v]);
 const planList=F.Members.find(f=>f[0]=='plan')[2];
 const current=()=>D.plans&&D.plans.length?D.plans:DEF;
-const bar=document.createElement('div');bar.id='bar';bar.style.display='none';document.body.append(bar);
 const keep=()=>{try{localStorage.setItem('fitdesk',JSON.stringify(D))}catch(e){}};
 draw=function(){
 Object.keys(PLAN).forEach(k=>delete PLAN[k]);current().forEach(([n,d,p])=>PLAN[n]=[d,p]);
@@ -708,7 +672,7 @@ gate.style.cssText='position:fixed;inset:0;z-index:50;background:#0a0f14;color:#
 gate.innerHTML='<video class="gv" autoplay muted loop playsinline preload="auto" poster="login.jpg" src="login.mp4"></video><div class="gshade"></div><div class="gl"><img class="glogo" src="logo-full.png" alt="FitDesk"><p class="gtag">Run your gym smarter</p><div class="gchips"><span>👥 Members</span><span>💰 Fees</span><span>✅ Attendance</span><span>📲 WhatsApp</span><span>📊 Reports</span></div><p id="gmsg">Loading...</p><button id="gin" hidden><b>G</b> Continue with Google</button><button id="gret" hidden>Logout</button><small>Secure Google login. By continuing you agree to our <a href="terms.html" style="color:#4ade80">Terms</a> and <a href="privacy.html" style="color:#4ade80">Privacy Policy</a>.</small></div>';
 document.body.append(gate);
 const lockEl=document.createElement('div');lockEl.id='lock';document.body.append(lockEl);
-const C=window.FD_CONFIG||{},DEV=C.devEmail||'garvitmodak913@gmail.com',SUBUPI=(C.upi||'').trim(); let PLANS=(C.plans&&C.plans.length?C.plans:[['Monthly',1,499],['6 Months',6,2499],['Yearly',12,4999]]); window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};
+const C=window.FD_CONFIG||{},DEV=C.devEmail||'garvitmodak913@gmail.com',SUBUPI=(C.upi||'').trim(),TRIAL_DAYS=Math.max(1,+C.trialDays||7); let PLANS=(C.plans&&C.plans.length?C.plans:[['Monthly',1,499],['6 Months',6,2499],['Yearly',12,4999]]); window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};
 function showPay(close){const u=auth.currentUser;
 PLANS=(window.FD_BILLING&&Array.isArray(window.FD_BILLING.plans)&&window.FD_BILLING.plans.length?window.FD_BILLING.plans:PLANS);
 lockEl.style.display='flex';
@@ -731,6 +695,10 @@ const auth=firebase.auth(),db=firebase.firestore();const fns=firebase.functions(
 let billingReady=false;
 async function loadBillingSettings(){try{const z=await db.collection('settings').doc('billing').get();if(z.exists){const x=z.data()||{};if(Array.isArray(x.plans)&&x.plans.length)PLANS=x.plans.map(p=>[String(p[0]||'Plan'),Math.max(1,+p[1]||1),Math.max(0,+p[2]||0)]);window.FD_BILLING={plans:PLANS.slice(),upi:String(x.upi||SUBUPI||'').trim()};}else window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};billingReady=true;}catch(e){window.FD_BILLING={plans:PLANS.slice(),upi:SUBUPI};billingReady=false;}}
 async function saveBillingSettings(){if(!window.fdIsDev)throw new Error('Admin only');const plans=[...PLANS];await db.collection('settings').doc('billing').set({plans,upi:window.FD_BILLING?.upi||SUBUPI,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),updatedBy:auth.currentUser?.email||''},{merge:true});window.FD_BILLING={plans:plans.slice(),upi:window.FD_BILLING?.upi||SUBUPI};}
+async function ensureGymTrial(){
+  if(window.fdIsDev)return true;
+  try{const fn=firebase.functions().httpsCallable('ensureGymTrial');await fn({trialDays:TRIAL_DAYS});return true;}catch(e){console.warn('Trial setup unavailable:',e);return false;}
+}
 
 async function startRazorpayCheckout(planIndex){
   if(!window.rzReady||!window.Razorpay){alert('Online payment setup abhi enabled nahi hai. Admin se contact karo.');return;}
@@ -771,13 +739,18 @@ if(!u){ready=false;gate.style.display='flex';msg('Apne gym ki Gmail se login kar
 gin.hidden=true;gret.hidden=false;msg('Data load ho raha hai...');
 uid=u.uid;ref=db.collection('gyms').doc(uid); window.fdIsDev=(u.email||'').toLowerCase()==DEV.toLowerCase();
 await loadBillingSettings();
+if(window.fdIsDev){
+  lockEl.style.display='none';
+  open();
+}else{
+  await ensureGymTrial();
+}
 const bill=s=>{const d=s&&s.exists?s.data():null,pu=d&&d.paidUntil;let paid=pu?(pu.toMillis?pu.toMillis():new Date(pu).getTime()):0;
 if(s)store('fd_paid_'+uid,String(paid||0));else paid=+read('fd_paid_'+uid)||0;
-const dev=u.email==DEV,until=dev?9e15:(paid||0),on=Date.now()<until;
+const dev=window.fdIsDev,until=dev?9e15:(paid||0),on=Date.now()<until;
 window.fdBill={dev,paid:paid>Date.now(),paidUntil:paid,left:Math.ceil((until-Date.now())/864e5),uid,email:u.email};
 window.fdShowPay=()=>showPay(true);
-if(on)lockEl.style.display='none';else showPay(false);
-if(ready)draw()};
+if(on){lockEl.style.display='none';if(!ready)open();else draw()}else if(!dev)showPay(false);};
 ref.collection('billing').doc('plan').get().then(bill).catch(()=>bill(null));
 if(D.uid&&D.uid!==uid){D={m:[],pay:[],exp:[],staff:[],enq:[],stock:[],ord:[]};store('fd_dirty',null)}
 dirty=read('fd_dirty')===uid;

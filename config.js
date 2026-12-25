@@ -6,5 +6,6 @@ window.FD_CONFIG = {
     ['Yearly', 12, 4999]
   ],
   devEmail: 'garvitmodak913@gmail.com',
-  backendRegion: 'asia-south1'
+  backendRegion: 'asia-south1',
+  trialDays: 7
 };

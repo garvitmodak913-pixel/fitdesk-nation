@@ -24,6 +24,23 @@ async function getPlans() {
   return Array.isArray(d.plans) && d.plans.length ? d.plans : [['Monthly',1,499],['6 Months',6,2499],['Yearly',12,4999]];
 }
 
+exports.ensureGymTrial = onCall({region: REGION}, async (request) => {
+  if (!request.auth) throw new Error('Login required');
+  const gymRef = db.collection('gyms').doc(request.auth.uid);
+  const planRef = gymRef.collection('billing').doc('plan');
+  const days = Math.max(1, Math.min(30, Number(request.data?.trialDays || 7)));
+  const existing = await planRef.get();
+  if (existing.exists) return {created:false};
+  const until = new Date(Date.now() + days * 86400000);
+  await db.runTransaction(async tx => {
+    const again = await tx.get(planRef);
+    if (again.exists) return;
+    tx.set(planRef, {plan:'Demo Trial', amount:0, paidUntil:admin.firestore.Timestamp.fromDate(until), status:'trial', trial:true, trialDays:days, startedAt:admin.firestore.FieldValue.serverTimestamp()});
+    tx.set(gymRef, {subscriptionStatus:'trial', trialEndsAt:admin.firestore.Timestamp.fromDate(until), email:request.auth.token.email || ''}, {merge:true});
+  });
+  return {created:true, paidUntil:until.toISOString()};
+});
+
 exports.createRazorpayOrder = onCall({region: REGION, secrets: [RAZORPAY_KEY_ID, RAZORPAY_KEY_SECRET]}, async (request) => {
   if (!request.auth) throw new Error('Login required');
   const planName = String(request.data?.planName || '');
